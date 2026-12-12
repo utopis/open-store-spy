@@ -1,0 +1,268 @@
+{
+  "version": "1.0.0",
+  "description": "Wappalyzer-style DTC & Shopify tech stack fingerprint ruleset",
+  "apps": [
+    {
+      "name": "Klaviyo",
+      "category": "Email & SMS",
+      "scripts": ["static\\.klaviyo\\.com", "klaviyo\\.js"],
+      "html": ["_learnq", "klaviyo-onsite", "klaviyo\\.com/onsite"],
+      "headers": {}
+    },
+    {
+      "name": "Attentive",
+      "category": "Email & SMS",
+      "scripts": ["cdn\\.attn\\.tv", "attentive\\.js"],
+      "html": ["__attentive", "attn\\.tv"],
+      "headers": {}
+    },
+    {
+      "name": "Postscript",
+      "category": "Email & SMS",
+      "scripts": ["sdk\\.postscript\\.io", "postscript\\.io"],
+      "html": ["postscript-sdk", "postscript\\.io"],
+      "headers": {}
+    },
+    {
+      "name": "Omnisend",
+      "category": "Email & SMS",
+      "scripts": ["omnisnippet1\\.com", "omnisend\\.com"],
+      "html": ["omnisend", "omnisnippet"],
+      "headers": {}
+    },
+    {
+      "name": "Yotpo",
+      "category": "Reviews & UGC",
+      "scripts": ["staticw2\\.yotpo\\.com", "cdn-widgetsrepository\\.yotpo\\.com"],
+      "html": ["yotpo-main-widget", "yotpo\\.com"],
+      "headers": {}
+    },
+    {
+      "name": "Okendo",
+      "category": "Reviews & UGC",
+      "scripts": ["cdn-static\\.okendo\\.io", "d3hw6dc1ow8pp2\\.cloudfront\\.net"],
+      "html": ["okeReviews", "data-oke-reviews"],
+      "headers": {}
+    },
+    {
+      "name": "Judge.me",
+      "category": "Reviews & UGC",
+      "scripts": ["cdn\\.judge\\.me", "judgeme"],
+      "html": ["jdgm-widget", "jdgm-rev-widg"],
+      "headers": {}
+    },
+    {
+      "name": "Loox",
+      "category": "Reviews & UGC",
+      "scripts": ["loox\\.io/widget"],
+      "html": ["loox-rating", "looxReviews"],
+      "headers": {}
+    },
+    {
+      "name": "Stamped",
+      "category": "Reviews & UGC",
+      "scripts": ["cdn1\\.stamped\\.io", "stamped\\.io/files"],
+      "html": ["stamped-main-widget", "stamped-product-reviews-badge"],
+      "headers": {}
+    },
+    {
+      "name": "Recharge",
+      "category": "Subscriptions",
+      "scripts": ["static\\.rechargecdn\\.com", "rechargeapps\\.com"],
+      "html": ["rc-widget", "recharge-subscription"],
+      "headers": {}
+    },
+    {
+      "name": "Skio",
+      "category": "Subscriptions",
+      "scripts": ["skio\\.com", "cdn\\.skio\\.com"],
+      "html": ["skio-plan-picker", "skio-app"],
+      "headers": {}
+    },
+    {
+      "name": "Smartrr",
+      "category": "Subscriptions",
+      "scripts": ["smartrr\\.com", "cdn\\.smartrr\\.com"],
+      "html": ["smartrr-selling-plan", "data-smartrr"],
+      "headers": {}
+    },
+    {
+      "name": "Gorgias",
+      "category": "Support & CX",
+      "scripts": ["config\\.gorgias\\.chat", "gorgias-chat-bundle"],
+      "html": ["gorgias-chat", "gorgias\\.io"],
+      "headers": {}
+    },
+    {
+      "name": "Zendesk",
+      "category": "Support & CX",
+      "scripts": ["static\\.zdassets\\.com"],
+      "html": ["zE\\(", "zdassets\\.com"],
+      "headers": {}
+    },
+    {
+      "name": "Triple Whale",
+      "category": "Attribution & Analytics",
+      "scripts": ["api\\.config-security\\.com/event", "triplewhale\\.com"],
+      "html": ["TriplePixel", "triplewhale"],
+      "headers": {}
+    },
+    {
+      "name": "Northbeam",
+      "category": "Attribution & Analytics",
+      "scripts": ["j\\.northbeam\\.io", "northbeam\\.io"],
+      "html": ["northbeam", "nb-pixel"],
+      "headers": {}
+    },
+    {
+      "name": "Elevar",
+      "category": "Attribution & Analytics",
+      "scripts": ["shopify-gtm-suite\\.getelevar\\.com", "getelevar\\.com"],
+      "html": ["ElevarDataLayer", "getelevar"],
+      "headers": {}
+    },
+    {
+      "name": "GA4",
+      "category": "Attribution & Analytics",
+      "scripts": ["googletagmanager\\.com/gtag/js\\?id=G-"],
+      "html": ["gtag\\(['\"]config['\"],\\s*['\"]G-"],
+      "headers": {}
+    },
+    {
+      "name": "Meta Pixel",
+      "category": "Ad Pixels",
+      "scripts": ["connect\\.facebook\\.net/.*/fbevents\\.js"],
+      "html": ["fbq\\(['\"]init['\"]", "facebook\\.com/tr\\?id="],
+      "headers": {}
+    },
+    {
+      "name": "TikTok Pixel",
+      "category": "Ad Pixels",
+      "scripts": ["analytics\\.tiktok\\.com/i18n/pixel"],
+      "html": ["ttq\\.load\\(", "analytics\\.tiktok\\.com"],
+      "headers": {}
+    },
+    {
+      "name": "Pinterest Tag",
+      "category": "Ad Pixels",
+      "scripts": ["s\\.pinimg\\.com/ct/core\\.js"],
+      "html": ["pintrk\\(['\"]load['\"]"],
+      "headers": {}
+    },
+    {
+      "name": "Snap Pixel",
+      "category": "Ad Pixels",
+      "scripts": ["sc-static\\.net/scevent\\.min\\.js"],
+      "html": ["snaptr\\(['\"]init['\"]"],
+      "headers": {}
+    },
+    {
+      "name": "Microsoft Clarity",
+      "category": "CRO & Heatmaps",
+      "scripts": ["clarity\\.ms/tag"],
+      "html": ["clarity\\.ms/tag/"],
+      "headers": {}
+    },
+    {
+      "name": "Hotjar",
+      "category": "CRO & Heatmaps",
+      "scripts": ["static\\.hotjar\\.com"],
+      "html": ["hjid", "hotjar\\.com"],
+      "headers": {}
+    },
+    {
+      "name": "Rebuy",
+      "category": "CRO & Upsell",
+      "scripts": ["cdn\\.rebuyengine\\.com"],
+      "html": ["rebuy-widget", "data-rebuy-id", "Rebuy\\.SmartCart"],
+      "headers": {}
+    },
+    {
+      "name": "Intelligems",
+      "category": "CRO & Upsell",
+      "scripts": ["cdn\\.intelligems\\.io"],
+      "html": ["intelligems\\.io", "ig-price"],
+      "headers": {}
+    },
+    {
+      "name": "Aftersell",
+      "category": "CRO & Upsell",
+      "scripts": ["aftersell\\.app", "cdn\\.aftersell"],
+      "html": ["aftersell"],
+      "headers": {}
+    },
+    {
+      "name": "Replo",
+      "category": "Page Builders",
+      "scripts": ["replo\\.app", "assets\\.replocdn\\.com"],
+      "html": ["replo-section", "data-replo", "replocdn\\.com"],
+      "headers": {}
+    },
+    {
+      "name": "Shogun",
+      "category": "Page Builders",
+      "scripts": ["lib\\.getshogun\\.com", "cdn\\.getshogun\\.com"],
+      "html": ["shogun-root", "shg-box"],
+      "headers": {}
+    },
+    {
+      "name": "GemPages",
+      "category": "Page Builders",
+      "scripts": ["d1um8515vdn9kb\\.cloudfront\\.net", "gempages\\.net"],
+      "html": ["gf_module", "gempages"],
+      "headers": {}
+    },
+    {
+      "name": "PageFly",
+      "category": "Page Builders",
+      "scripts": ["cdn\\.pagefly\\.io"],
+      "html": ["__pf", "pagefly"],
+      "headers": {}
+    },
+    {
+      "name": "Shop Pay",
+      "category": "Payments & Loyalty",
+      "scripts": ["shop\\.app/pay"],
+      "html": ["shopify-payment-button", "shop-pay-installments"],
+      "headers": {}
+    },
+    {
+      "name": "Klarna",
+      "category": "Payments & Loyalty",
+      "scripts": ["x\\.klarnacdn\\.net", "osm\\.klarnaservices\\.com"],
+      "html": ["klarna-placement"],
+      "headers": {}
+    },
+    {
+      "name": "Afterpay",
+      "category": "Payments & Loyalty",
+      "scripts": ["static\\.afterpay\\.com", "js\\.afterpay\\.com"],
+      "html": ["afterpay-placement", "square-afterpay"],
+      "headers": {}
+    },
+    {
+      "name": "Smile.io",
+      "category": "Payments & Loyalty",
+      "scripts": ["js\\.smile\\.io"],
+      "html": ["smile-ui-container", "smile-shopify"],
+      "headers": {}
+    },
+    {
+      "name": "LoyaltyLion",
+      "category": "Payments & Loyalty",
+      "scripts": ["sdk\\.loyaltylion\\.net"],
+      "html": ["loyaltylion", "lion-integrated-page"],
+      "headers": {}
+    },
+    {
+      "name": "Shopify",
+      "category": "Ecommerce Platform",
+      "scripts": ["cdn\\.shopify\\.com"],
+      "html": ["Shopify\\.theme", "shopify-features"],
+      "headers": {
+        "x-shopid": ".+",
+        "x-shopify-stage": ".+"
+      }
+    }
+  ]
+}

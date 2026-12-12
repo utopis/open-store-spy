@@ -1,0 +1,19 @@
+services:
+  open-trendtrack:
+    build: .
+    container_name: open-trendtrack
+    ports:
+      - "${PORT:-8103}:8103"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=8103
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8103/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
