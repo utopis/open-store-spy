@@ -43,7 +43,7 @@ export const App: React.FC = () => {
   const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
   const [mode, setMode] = useState<AppMode>('demo');
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('ot_theme') ?? localStorage.getItem('ft_theme');
+    const saved = localStorage.getItem('oss_theme');
     return saved ? saved === 'dark' : true;
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,10 +65,10 @@ export const App: React.FC = () => {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add('dark');
-      localStorage.setItem('ot_theme', 'dark');
+      localStorage.setItem('oss_theme', 'dark');
     } else {
       root.classList.remove('dark');
-      localStorage.setItem('ot_theme', 'light');
+      localStorage.setItem('oss_theme', 'light');
     }
   }, [darkMode]);
 
@@ -113,7 +113,7 @@ export const App: React.FC = () => {
                     AI Commerce
                   </span>
                   <span className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 mt-0.5">
-                    Open Trendtrack
+                    Open Store Spy
                   </span>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export const App: React.FC = () => {
           </a>
 
           <p className="text-[10px] text-slate-400 dark:text-zinc-500 leading-relaxed">
-            Open Trendtrack · Self-hosted Store Spy · $0/mo · MIT
+            Open Store Spy · Self-hosted Store Spy · $0/mo · MIT
           </p>
         </div>
       </aside>

@@ -39,7 +39,12 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
-# 2. Create Python 3.13 venv & install dependencies if missing
+# 2. Ensure uv is installed and create Python 3.13 venv & install dependencies if missing
+if ! command -v uv >/dev/null 2>&1; then
+  echo "Error: 'uv' is required. Install it from https://docs.astral.sh/uv/" >&2
+  exit 1
+fi
+
 if [ ! -d ".venv" ]; then
   echo "==> Creating Python virtual environment (.venv) via uv"
   uv venv --python 3.13 .venv
@@ -54,7 +59,7 @@ fi
 
 echo ""
 echo "=========================================================="
-echo "  Open Trendtrack — Store Spy & Change Watcher"
+echo "  Open Store Spy — Store Spy & Change Watcher"
 echo "==> Open http://localhost:${PORT}"
 echo "=========================================================="
 echo ""

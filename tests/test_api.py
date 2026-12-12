@@ -227,7 +227,7 @@ def test_price_promo_and_csv_respect_filters(client):
 
     csv_res = client.get("/api/analytics/price-promo/export.csv?days=14&competitor_id=comp-aurelia")
     assert csv_res.status_code == 200
-    assert "open-trendtrack-price-promo-trends.csv" in csv_res.headers.get("content-disposition", "")
+    assert "open-store-spy-price-promo-trends.csv" in csv_res.headers.get("content-disposition", "")
     lines = csv_res.text.strip().splitlines()
     assert 2 <= len(lines) <= 17
     assert all("Aurelia Atelier" in line for line in lines[1:])
@@ -236,7 +236,7 @@ def test_price_promo_and_csv_respect_filters(client):
 def test_events_csv_respects_severity_and_search(client):
     res = client.get("/api/events/export.csv?severity=high&search=Aurelia")
     assert res.status_code == 200
-    assert "open-trendtrack-change-feed.csv" in res.headers.get("content-disposition", "")
+    assert "open-store-spy-change-feed.csv" in res.headers.get("content-disposition", "")
     lines = res.text.strip().splitlines()
     assert len(lines) >= 2
     assert all("high" in line.lower() for line in lines[1:])

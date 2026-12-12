@@ -933,13 +933,13 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Seed deterministic 90-day Open Trendtrack demo data.")
+    parser = argparse.ArgumentParser(description="Seed deterministic 90-day Open Store Spy demo data.")
     parser.add_argument("--reset", action="store_true", help="Clear existing database rows before seeding.")
     args = parser.parse_args()
 
     db = get_db()
     stats = seed_demo_data(db, reset=args.reset or True)
-    print(f"Seeded Open Trendtrack demo dataset: {stats}")
+    print(f"Seeded Open Store Spy demo dataset: {stats}")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 [project]
-name = "open-trendtrack"
+name = "open-store-spy"
 version = "1.0.0"
-description = "Open Trendtrack — Self-Hosted Store Spy & Change Watcher for DTC brands"
+description = "Open Store Spy — Self-Hosted Store Spy & Change Watcher for DTC brands"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.13"

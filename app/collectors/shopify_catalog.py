@@ -18,7 +18,7 @@ import dlt
 import httpx
 
 DEFAULT_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; OpenTrendtrackBot/1.0; +https://github.com/utopis/open-trendtrack)",
+    "User-Agent": "Mozilla/5.0 (compatible; OpenStoreSpyBot/1.0; +https://github.com/utopis/open-store-spy)",
     "Accept": "application/json,text/html;q=0.9,*/*;q=0.8",
 }
 

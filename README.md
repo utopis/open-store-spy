@@ -1,8 +1,8 @@
-# Open Trendtrack — Free Self-Hosted Trendtrack Alternative
+# Open Store Spy — Free Self-Hosted Trendtrack Alternative
 
 Stop paying **$100+/mo** for Trendtrack, Koala Inspector, PPSPY, or Visualping just to track competitor Shopify stores, price drops, tech stack changes, and offer page updates.
 
-**Open Trendtrack** is a free, open-source, obsidian dark-mode store spy and change watcher built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac, Linux, or Docker host for **$0/mo** — no trial, no credit card, and instant 90-day demo data out of the box.
+**Open Store Spy** is a free, open-source, obsidian dark-mode store spy and change watcher built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac, Linux, or Docker host for **$0/mo** — no trial, no credit card, and instant 90-day demo data out of the box.
 
 ---
 
@@ -23,7 +23,7 @@ Stop paying **$100+/mo** for Trendtrack, Koala Inspector, PPSPY, or Visualping j
 
 Paste this single sentence into Claude Code, Antigravity, or Cursor:
 
-> *"Clone `https://github.com/utopis/open-trendtrack`, run `./start.sh`, verify `http://localhost:8103/api/health` returns `status: ok`, and give me the local URL so I can explore the demo data and add my first competitor stores."*
+> *"Clone `https://github.com/utopis/open-store-spy`, run `./start.sh`, verify `http://localhost:8103/api/health` returns `status: ok`, and give me the local URL so I can explore the demo data and add my first competitor stores."*
 
 ---
 
@@ -32,8 +32,8 @@ Paste this single sentence into Claude Code, Antigravity, or Cursor:
 Requires Python 3.13 (`uv`) and Node.js 20+:
 
 ```bash
-git clone https://github.com/utopis/open-trendtrack.git
-cd open-trendtrack
+git clone https://github.com/utopis/open-store-spy.git
+cd open-store-spy
 chmod +x start.sh && ./start.sh
 ```
 
@@ -52,8 +52,8 @@ uv run python -m app.seed --reset
 ## Option 3 · Docker
 
 ```bash
-git clone https://github.com/utopis/open-trendtrack.git
-cd open-trendtrack
+git clone https://github.com/utopis/open-store-spy.git
+cd open-store-spy
 docker compose up -d
 ```
 
@@ -63,7 +63,7 @@ Then open **`http://localhost:8103`**. Persistent DuckDB data is stored in `./da
 
 ## Connecting Live Data
 
-Open Trendtrack boots in **Demo Mode** when no external keys or live stores are configured. You can add real competitor Shopify stores directly in **Watchlist → + Add Competitor** and click **Scan Now**, or configure optional integrations inside **Settings & Connect** (values are saved to your local `.env` and secrets are masked on read):
+Open Store Spy boots in **Demo Mode** when no external keys or live stores are configured. You can add real competitor Shopify stores directly in **Watchlist → + Add Competitor** and click **Scan Now**, or configure optional integrations inside **Settings & Connect** (values are saved to your local `.env` and secrets are masked on read):
 
 | Environment Variable | Required? | Purpose | How to Get It |
 | --- | --- | --- | --- |
@@ -82,9 +82,9 @@ Open Trendtrack boots in **Demo Mode** when no external keys or live stores are 
 | `RESEND_API_KEY`, `ALERT_EMAIL_TO`, `ALERT_EMAIL_FROM` | No | Email alerts & weekly digest | Create an API key at [resend.com](https://resend.com) |
 
 ### Honest Limits
-- **Restricted `/products.json`:** Some Shopify Plus stores restrict `/products.json`; Open Trendtrack falls back to `/sitemap_products_1.xml` or lets you route through `CRAWLEE_PROXY_URL`.
+- **Restricted `/products.json`:** Some Shopify Plus stores restrict `/products.json`; Open Store Spy falls back to `/sitemap_products_1.xml` or lets you route through `CRAWLEE_PROXY_URL`.
 - **Client-side tech detection:** Tech fingerprinting detects apps, scripts, headers, and pixels visible in storefront HTML/HTTP responses; purely server-side tools are not visible.
-- **Self-tracked watchlist only:** Commercial Trendtrack maintains a pre-crawled global revenue database; Open Trendtrack tracks the competitors you add and estimates best-sellers from public catalog, rank, and restock signals.
+- **Self-tracked watchlist only:** Commercial Trendtrack maintains a pre-crawled global revenue database; Open Store Spy tracks the competitors you add and estimates best-sellers from public catalog, rank, and restock signals.
 
 ---
 

@@ -138,7 +138,7 @@ async def snapshot_page(
     """Fetch a live webpage and produce a normalized snapshot."""
     kwargs: dict[str, Any] = {
         "headers": {
-            "User-Agent": "Mozilla/5.0 (compatible; OpenTrendtrackBot/1.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; OpenStoreSpyBot/1.0)",
             "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
         },
         "timeout": timeout,

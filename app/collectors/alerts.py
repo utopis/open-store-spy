@@ -31,7 +31,7 @@ async def dispatch_change_alerts(db: Database, events: list[dict[str, Any]], com
 
         channel = str(rule["channel"]).lower()
         lines = [f"• [{e['event_type']}] {e['title']} — {e['summary']}" for e in matched[:8]]
-        text = f"*Open Trendtrack Alert — {competitor_name}*\n" + "\n".join(lines)
+        text = f"*Open Store Spy Alert — {competitor_name}*\n" + "\n".join(lines)
 
         if channel == "slack" and settings.slack_webhook_url.strip():
             ok = await _post_json(settings.slack_webhook_url.strip(), {"text": text})
@@ -51,7 +51,7 @@ async def dispatch_change_alerts(db: Database, events: list[dict[str, Any]], com
                 api_key=settings.resend_api_key.strip(),
                 from_addr=settings.alert_email_from.strip() or "alerts@example.com",
                 to_addr=settings.alert_email_to.strip(),
-                subject=f"[Open Trendtrack] {len(matched)} changes detected on {competitor_name}",
+                subject=f"[Open Store Spy] {len(matched)} changes detected on {competitor_name}",
                 text_body=text,
             )
             if ok:

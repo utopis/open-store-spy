@@ -498,7 +498,7 @@ wheels = [
 ]
 
 [[package]]
-name = "open-trendtrack"
+name = "open-store-spy"
 version = "1.0.0"
 source = { editable = "." }
 dependencies = [

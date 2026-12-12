@@ -66,7 +66,6 @@ class Settings(BaseSettings):
                 self.slack_webhook_url,
                 self.alert_webhook_url,
                 self.resend_api_key,
-                self.database_url,
             )
         )
 

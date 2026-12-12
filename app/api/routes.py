@@ -379,7 +379,7 @@ def export_competitors_csv(
                 "last_event_title": item["last_event_title"],
             }
         )
-    return _csv_response(flat, "open-trendtrack-watchlist.csv", columns=cols)
+    return _csv_response(flat, "open-store-spy-watchlist.csv", columns=cols)
 
 
 @api_router.post("/competitors")
@@ -593,7 +593,7 @@ def export_competitor_products_csv(
         "first_seen_at",
         "product_url",
     ]
-    return _csv_response(rows, f"open-trendtrack-products-{competitor_id}.csv", columns=cols)
+    return _csv_response(rows, f"open-store-spy-products-{competitor_id}.csv", columns=cols)
 
 
 @api_router.get("/competitors/{competitor_id}/timeline")
@@ -765,7 +765,7 @@ def export_events_csv(
         "old_value",
         "new_value",
     ]
-    return _csv_response(rows, "open-trendtrack-change-feed.csv", columns=cols)
+    return _csv_response(rows, "open-store-spy-change-feed.csv", columns=cols)
 
 
 # ---------- Analytics (Price/Promo, Tech Leaderboard, Email Calendar) ----------
@@ -876,7 +876,7 @@ def export_price_promo_csv(
         "pct_on_sale",
         "avg_discount_pct",
     ]
-    return _csv_response(rows, "open-trendtrack-price-promo-trends.csv", columns=cols)
+    return _csv_response(rows, "open-store-spy-price-promo-trends.csv", columns=cols)
 
 
 @api_router.get("/analytics/tech-leaderboard")
@@ -932,7 +932,7 @@ def export_tech_leaderboard_csv(
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     rows = db.fetch_all(f"SELECT * FROM mart_tech_leaderboard {where}", params)
     cols = ["app_name", "category", "store_count", "adoption_pct", "store_names", "avg_confidence"]
-    return _csv_response(rows, "open-trendtrack-tech-leaderboard.csv", columns=cols)
+    return _csv_response(rows, "open-store-spy-tech-leaderboard.csv", columns=cols)
 
 
 @api_router.get("/analytics/email-calendar")
@@ -959,7 +959,7 @@ def export_email_calendar_csv(db: Database = Depends(get_db)) -> StreamingRespon
         """
     )
     cols = ["date", "competitor_name", "competitor_domain", "emails_sent", "max_offer_pct", "discount_codes", "subjects"]
-    return _csv_response(rows, "open-trendtrack-email-calendar.csv", columns=cols)
+    return _csv_response(rows, "open-store-spy-email-calendar.csv", columns=cols)
 
 
 # ---------- Alerts & Weekly Digest ----------
