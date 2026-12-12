@@ -2,7 +2,9 @@ import React from 'react';
 import {
   Cpu,
   FileDiff,
+  Flame,
   Mail,
+  Megaphone,
   PackageMinus,
   PackagePlus,
   Percent,
@@ -59,6 +61,16 @@ const EVENT_CONFIG: Record<
     colorClass: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
     Icon: Mail,
   },
+  ad_launched: {
+    label: 'Meta Ad Launched',
+    colorClass: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    Icon: Megaphone,
+  },
+  ad_surge: {
+    label: 'Meta Ad Surge',
+    colorClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    Icon: Flame,
+  },
 };
 
 export const EVENT_TYPE_OPTIONS = [
@@ -72,6 +84,8 @@ export const EVENT_TYPE_OPTIONS = [
   { value: 'app_removed', label: 'App Removed' },
   { value: 'page_changed', label: 'Page Diff' },
   { value: 'email_received', label: 'Promo Email' },
+  { value: 'ad_surge', label: 'Meta Ad Surge' },
+  { value: 'ad_launched', label: 'Meta Ad Launched' },
 ];
 
 export const EventBadge: React.FC<{ type: string }> = ({ type }) => {

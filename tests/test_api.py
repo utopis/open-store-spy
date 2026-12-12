@@ -273,3 +273,52 @@ def test_poll_mailpit_unconfigured_status(client):
     body = res.json()
     assert body["ingested"] == 0
     assert body["configured"] is False
+
+
+def test_meta_ads_velocity_and_swipe_boards(client):
+    # Competitor ads + velocity
+    ads_res = client.get("/api/competitors/comp-aurelia/ads")
+    assert ads_res.status_code == 200
+    ads_body = ads_res.json()
+    assert ads_body["total"] >= 10
+    assert ads_body["summary"]["active"] >= 10
+    assert ads_body["summary"]["winners"] >= 3
+    first_ad_id = ads_body["items"][0]["id"]
+
+    vel_res = client.get("/api/competitors/comp-aurelia/ad-velocity?days=30")
+    assert vel_res.status_code == 200
+    assert len(vel_res.json()["items"]) >= 25
+
+    # Global creative gallery + CSV export
+    all_ads = client.get("/api/ads?tier=winners_plus&format=VIDEO")
+    assert all_ads.status_code == 200
+    assert all_ads.json()["total"] >= 1
+    assert all(a["display_format"] == "VIDEO" for a in all_ads.json()["items"])
+
+    csv_res = client.get("/api/ads/export.csv?tier=evergreen")
+    assert csv_res.status_code == 200
+    assert "open-store-spy-meta-ads.csv" in csv_res.headers.get("content-disposition", "")
+
+    # Swipe board CRUD + save/remove ad
+    boards_res = client.get("/api/boards")
+    assert boards_res.status_code == 200
+    assert boards_res.json()["total"] >= 3
+
+    created = client.post("/api/boards", json={"name": "Q1 Test Hooks", "description": "Hooks to iterate"})
+    assert created.status_code == 200
+    board_id = created.json()["item"]["id"]
+
+    saved = client.post(f"/api/boards/{board_id}/ads", json={"ad_id": first_ad_id, "note": "Great opening 3s"})
+    assert saved.status_code == 200
+    assert saved.json()["saved"] is True
+
+    removed = client.delete(f"/api/boards/{board_id}/ads/{first_ad_id}")
+    assert removed.status_code == 200
+
+    deleted = client.delete(f"/api/boards/{board_id}")
+    assert deleted.status_code == 200
+
+    # Update competitor Meta Page ID
+    patched = client.patch("/api/competitors/comp-aurelia", json={"meta_page_id": "1234567890", "meta_country": "US"})
+    assert patched.status_code == 200
+    assert patched.json()["item"]["meta_page_id"] == "1234567890"

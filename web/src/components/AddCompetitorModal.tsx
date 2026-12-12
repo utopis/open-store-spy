@@ -12,6 +12,7 @@ export const AddCompetitorModal: React.FC<AddCompetitorModalProps> = ({ open, on
   const [url, setUrl] = useState('');
   const [name, setName] = useState('');
   const [category, setCategory] = useState('DTC Skincare & Beauty');
+  const [metaPageId, setMetaPageId] = useState('');
   const [scanNow, setScanNow] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -23,9 +24,16 @@ export const AddCompetitorModal: React.FC<AddCompetitorModalProps> = ({ open, on
     setError('');
     setSubmitting(true);
     try {
-      await api.addCompetitor({ url, name: name || undefined, category, scan_now: scanNow });
+      await api.addCompetitor({
+        url,
+        name: name || undefined,
+        category,
+        meta_page_id: metaPageId.trim() || undefined,
+        scan_now: scanNow,
+      });
       setUrl('');
       setName('');
+      setMetaPageId('');
       onAdded();
       onClose();
     } catch (err) {
@@ -96,6 +104,19 @@ export const AddCompetitorModal: React.FC<AddCompetitorModalProps> = ({ open, on
                 className="w-full rounded-lg border border-slate-200 dark:border-obsidian-700 bg-slate-50 dark:bg-obsidian-950 px-3 py-2 text-sm outline-none focus:border-accent"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-zinc-400">
+              Meta Page ID (Optional — for Live Meta Ads)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. 104829103847101 (from Meta Ad Library URL)"
+              value={metaPageId}
+              onChange={(e) => setMetaPageId(e.target.value)}
+              className="w-full rounded-lg border border-slate-200 dark:border-obsidian-700 bg-slate-50 dark:bg-obsidian-950 px-3 py-2 text-sm outline-none focus:border-accent"
+            />
           </div>
 
           <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-obsidian-800 bg-slate-50 dark:bg-obsidian-950/60 p-3 cursor-pointer">

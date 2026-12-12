@@ -17,6 +17,7 @@ from app.collectors.change_engine import (
     diff_page_snapshots,
     diff_tech_snapshots,
 )
+from app.collectors.meta_ads import sync_competitor_meta_ads
 from app.collectors.page_watcher import snapshot_page
 from app.collectors.shopify_catalog import fetch_shopify_catalog, shopify_products_resource
 from app.collectors.tech_detector import detect_tech_from_response, fetch_domain_intel
@@ -286,6 +287,10 @@ async def scan_competitor_live(db: Database, competitor_id: str) -> dict[str, An
             ],
         )
 
+    meta_ads_result: dict[str, Any] | None = None
+    if str(comp.get("meta_page_id") or "").strip():
+        meta_ads_result = await sync_competitor_meta_ads(db, competitor_id)
+
     run_sql_models(db)
     alerts_result = await dispatch_change_alerts(db, all_events, comp["name"])
 
@@ -296,5 +301,6 @@ async def scan_competitor_live(db: Database, competitor_id: str) -> dict[str, An
         "tech_detected": len(detected_tech),
         "events_created": len(all_events),
         "catalog_source": catalog.source,
+        "meta_ads": meta_ads_result,
         "alerts": alerts_result,
     }

@@ -1,15 +1,18 @@
 import type {
   AlertRule,
+  AdVelocityPoint,
   ChangeEvent,
   CompetitorItem,
   DashboardOverview,
   EmailCalendarPoint,
   EmailItem,
   HealthResponse,
+  MetaAdItem,
   PageComparison,
   PricePromoTrendPoint,
   ProductItem,
   SettingsResponse,
+  SwipeBoard,
   TechChip,
   TechLeaderboardItem,
 } from './types';
@@ -53,9 +56,25 @@ export const api = {
     );
   },
 
-  addCompetitor: (payload: { url: string; name?: string; category: string; scan_now: boolean }) =>
+  addCompetitor: (payload: {
+    url: string;
+    name?: string;
+    category: string;
+    meta_page_id?: string;
+    meta_country?: string;
+    scan_now: boolean;
+  }) =>
     request<{ item: CompetitorItem; scan_result: unknown }>('/api/competitors', {
       method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateCompetitor: (
+    id: string,
+    payload: { name?: string; category?: string; meta_page_id?: string; meta_country?: string }
+  ) =>
+    request<{ item: CompetitorItem }>(`/api/competitors/${id}`, {
+      method: 'PATCH',
       body: JSON.stringify(payload),
     }),
 
@@ -172,6 +191,82 @@ export const api = {
     }),
 
   resetDemo: () => request<{ reset: boolean }>('/api/demo/reset', { method: 'POST' }),
+
+  // Meta Ad Library, Velocity & Swipe Boards
+  getCompetitorAds: (
+    id: string,
+    opts: { tier?: string; format?: string; status?: string; search?: string; sort?: string } = {}
+  ) => {
+    const params = new URLSearchParams();
+    if (opts.tier && opts.tier !== 'all') params.set('tier', opts.tier);
+    if (opts.format && opts.format !== 'all') params.set('format', opts.format);
+    if (opts.status && opts.status !== 'all') params.set('status', opts.status);
+    if (opts.search) params.set('search', opts.search);
+    if (opts.sort) params.set('sort', opts.sort);
+    const qs = params.toString();
+    return request<{
+      items: MetaAdItem[];
+      total: number;
+      summary: { total: number; active: number; winners: number; gold: number; evergreen: number };
+      meta_page_id: string;
+      meta_country: string;
+    }>(`/api/competitors/${id}/ads${qs ? `?${qs}` : ''}`);
+  },
+
+  syncCompetitorAds: (id: string) =>
+    request<{
+      status: string;
+      message?: string;
+      ads_synced?: number;
+      active_ads?: number;
+      new_ads?: number;
+      stopped_ads?: number;
+    }>(`/api/competitors/${id}/ads/sync`, { method: 'POST' }),
+
+  getCompetitorAdVelocity: (id: string, days = 90) =>
+    request<{ items: AdVelocityPoint[]; days: number }>(`/api/competitors/${id}/ad-velocity?days=${days}`),
+
+  getAllAds: (
+    opts: {
+      competitorId?: string;
+      tier?: string;
+      format?: string;
+      status?: string;
+      search?: string;
+      sort?: string;
+    } = {}
+  ) => {
+    const params = new URLSearchParams();
+    if (opts.competitorId && opts.competitorId !== 'all') params.set('competitor_id', opts.competitorId);
+    if (opts.tier && opts.tier !== 'all') params.set('tier', opts.tier);
+    if (opts.format && opts.format !== 'all') params.set('format', opts.format);
+    if (opts.status) params.set('status', opts.status);
+    if (opts.search) params.set('search', opts.search);
+    if (opts.sort) params.set('sort', opts.sort);
+    const qs = params.toString();
+    return request<{
+      items: MetaAdItem[];
+      total: number;
+      summary: { active: number; winners: number; gold: number; evergreen: number };
+    }>(`/api/ads${qs ? `?${qs}` : ''}`);
+  },
+
+  getBoards: () => request<{ items: SwipeBoard[]; total: number }>('/api/boards'),
+
+  createBoard: (payload: { name: string; description?: string }) =>
+    request<{ item: SwipeBoard }>('/api/boards', { method: 'POST', body: JSON.stringify(payload) }),
+
+  deleteBoard: (boardId: string) =>
+    request<{ deleted: boolean }>(`/api/boards/${boardId}`, { method: 'DELETE' }),
+
+  saveAdToBoard: (boardId: string, adId: string, note = '') =>
+    request<{ saved: boolean; action: string }>(`/api/boards/${boardId}/ads`, {
+      method: 'POST',
+      body: JSON.stringify({ ad_id: adId, note }),
+    }),
+
+  removeAdFromBoard: (boardId: string, adId: string) =>
+    request<{ removed: boolean }>(`/api/boards/${boardId}/ads/${adId}`, { method: 'DELETE' }),
 };
 
 export function formatRelativeDate(iso: string | null | undefined): string {

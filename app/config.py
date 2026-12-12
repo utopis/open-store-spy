@@ -41,6 +41,8 @@ class Settings(BaseSettings):
 
     webcheck_url: str = Field(default="", alias="WEBCHECK_URL")
     crawlee_proxy_url: str = Field(default="", alias="CRAWLEE_PROXY_URL")
+    apify_api_token: str = Field(default="", alias="APIFY_API_TOKEN")
+    meta_ad_country: str = Field(default="US", alias="META_AD_COUNTRY")
 
     slack_webhook_url: str = Field(default="", alias="SLACK_WEBHOOK_URL")
     alert_webhook_url: str = Field(default="", alias="ALERT_WEBHOOK_URL")
@@ -63,9 +65,11 @@ class Settings(BaseSettings):
                 self.changedetection_url,
                 self.mailpit_url,
                 self.webcheck_url,
+                self.apify_api_token,
                 self.slack_webhook_url,
                 self.alert_webhook_url,
                 self.resend_api_key,
+                self.database_url,
             )
         )
 
@@ -77,6 +81,18 @@ def get_settings() -> Settings:
 
 # Metadata for the Settings/Connect UI (never exposes raw secret values)
 INTEGRATION_SPECS: list[dict[str, Any]] = [
+    {
+        "id": "meta_ads",
+        "name": "Meta Ad Library Collector",
+        "category": "Ad Spy",
+        "description": "Pulls live Meta ads, tracks active ad velocity, and classifies 30d/60d/90d+ winners. Works self-hosted via meta-ads-collector or optional Apify fallback.",
+        "docs_url": "https://github.com/utopis/open-ad-spy",
+        "how_to_get": "Install optional self-hosted collector (`uv pip install -e '.[meta]'`) or paste an Apify API token for managed Meta Ad Library pulls.",
+        "keys": [
+            {"env": "META_AD_COUNTRY", "label": "Default Ad Country (ISO-2)", "secret": False, "placeholder": "US"},
+            {"env": "APIFY_API_TOKEN", "label": "Apify API Token (Optional Fallback)", "secret": True, "placeholder": "apify_api_..."},
+        ],
+    },
     {
         "id": "changedetection",
         "name": "changedetection.io",

@@ -20,6 +20,7 @@ from app.collectors.alerts import build_weekly_digest, dispatch_change_alerts
 from app.collectors.change_engine import diff_page_snapshots
 from app.collectors.dlt_pipeline import scan_competitor_live
 from app.collectors.mailpit_poller import poll_mailpit_inbox
+from app.collectors.meta_ads import sync_competitor_meta_ads
 from app.collectors.page_watcher import (
     ChangeDetectionClient,
     build_side_by_side_diff,
@@ -47,7 +48,31 @@ class AddCompetitorRequest(BaseModel):
     url: str = Field(..., min_length=3, max_length=300)
     name: str | None = Field(default=None, max_length=120)
     category: str = Field(default="DTC Brand", max_length=80)
+    meta_page_id: str = Field(default="", max_length=64)
+    meta_country: str = Field(default="US", max_length=8)
     scan_now: bool = Field(default=False)
+
+
+class UpdateCompetitorRequest(BaseModel):
+    name: str | None = Field(default=None, max_length=120)
+    category: str | None = Field(default=None, max_length=80)
+    meta_page_id: str | None = Field(default=None, max_length=64)
+    meta_country: str | None = Field(default=None, max_length=8)
+
+
+class CreateBoardRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    description: str = Field(default="", max_length=400)
+
+
+class UpdateBoardRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    description: str | None = Field(default=None, max_length=400)
+
+
+class SaveBoardAdRequest(BaseModel):
+    ad_id: str = Field(..., min_length=1, max_length=120)
+    note: str = Field(default="", max_length=500)
 
 
 class CreateAlertRuleRequest(BaseModel):
@@ -94,6 +119,8 @@ ALLOWED_ALERT_EVENT_TYPES = {
     "app_removed",
     "page_changed",
     "email_received",
+    "ad_launched",
+    "ad_surge",
 }
 
 
@@ -210,6 +237,7 @@ def health(db: Database = Depends(get_db)) -> dict[str, Any]:
     comp_cnt = int((db.fetch_one("SELECT COUNT(*) AS c FROM competitors") or {}).get("c") or 0)
     ev_cnt = int((db.fetch_one("SELECT COUNT(*) AS c FROM change_events") or {}).get("c") or 0)
     prod_cnt = int((db.fetch_one("SELECT COUNT(*) AS c FROM products") or {}).get("c") or 0)
+    ads_cnt = int((db.fetch_one("SELECT COUNT(*) AS c FROM meta_ads WHERE is_active") or {}).get("c") or 0)
     mode = "demo" if db.is_demo_mode() else "live"
     return {
         "status": "ok",
@@ -218,6 +246,7 @@ def health(db: Database = Depends(get_db)) -> dict[str, Any]:
         "competitors_count": comp_cnt,
         "products_count": prod_cnt,
         "events_count": ev_cnt,
+        "active_ads_count": ads_cnt,
     }
 
 
@@ -236,7 +265,9 @@ def dashboard_overview(
             COALESCE(SUM(product_count), 0) AS total_products,
             ROUND(COALESCE(AVG(avg_price), 0), 2) AS avg_catalog_price,
             COALESCE(SUM(on_sale_count), 0) AS active_sale_skus,
-            ROUND(COALESCE(AVG(NULLIF(avg_discount_pct, 0)), 0), 1) AS avg_discount_pct
+            ROUND(COALESCE(AVG(NULLIF(avg_discount_pct, 0)), 0), 1) AS avg_discount_pct,
+            COALESCE(SUM(active_ads_count), 0) AS active_ads_count,
+            COALESCE(SUM(winner_ads_count), 0) AS winner_ads_count
         FROM stg_competitors
         """
     ) or {}
@@ -292,6 +323,8 @@ def dashboard_overview(
             "avg_catalog_price": float(comp_stats.get("avg_catalog_price") or 0.0),
             "active_sale_skus": int(comp_stats.get("active_sale_skus") or 0),
             "avg_discount_pct": float(comp_stats.get("avg_discount_pct") or 0.0),
+            "active_ads_count": int(comp_stats.get("active_ads_count") or 0),
+            "winner_ads_count": int(comp_stats.get("winner_ads_count") or 0),
             "total_events": int(event_counts.get("total_events") or 0),
             "new_launches": int(event_counts.get("new_launches") or 0),
             "price_promo_moves": int(event_counts.get("price_promo_moves") or 0),
@@ -404,14 +437,28 @@ async def add_competitor(payload: AddCompetitorRequest, db: Database = Depends(g
             if wid:
                 watch_ids.append(wid)
 
+    clean_page_id = re.sub(r"[^0-9]", "", (payload.meta_page_id or "").strip())
+    clean_country = ((payload.meta_country or "US").strip().upper() or "US")[:4]
+
     db.execute(
         """
         INSERT INTO competitors
             (id, domain, name, category, store_url, status, is_demo, created_at, last_scanned_at,
-             dns_provider, ssl_issuer, hosting, theme_name, changedetection_watch_ids)
-        VALUES (?, ?, ?, ?, ?, 'active', ?, ?, NULL, '', '', '', '', ?)
+             dns_provider, ssl_issuer, hosting, theme_name, changedetection_watch_ids, meta_page_id, meta_country)
+        VALUES (?, ?, ?, ?, ?, 'active', ?, ?, NULL, '', '', '', '', ?, ?, ?)
         """,
-        [comp_id, domain, display_name, payload.category.strip() or "DTC Brand", store_url, is_demo, now, json.dumps(watch_ids)],
+        [
+            comp_id,
+            domain,
+            display_name,
+            payload.category.strip() or "DTC Brand",
+            store_url,
+            is_demo,
+            now,
+            json.dumps(watch_ids),
+            clean_page_id,
+            clean_country,
+        ],
     )
     run_sql_models(db)
 
@@ -424,12 +471,51 @@ async def add_competitor(payload: AddCompetitorRequest, db: Database = Depends(g
     return {"item": item, "watch_ids": watch_ids, "scan_result": scan_result}
 
 
+@api_router.patch("/competitors/{competitor_id}")
+def update_competitor(
+    competitor_id: str,
+    payload: UpdateCompetitorRequest,
+    db: Database = Depends(get_db),
+) -> dict[str, Any]:
+    existing = db.fetch_one("SELECT * FROM competitors WHERE id = ?", [competitor_id])
+    if not existing:
+        raise HTTPException(status_code=404, detail="Competitor not found")
+
+    new_name = payload.name.strip() if payload.name is not None and payload.name.strip() else existing["name"]
+    new_cat = payload.category.strip() if payload.category is not None and payload.category.strip() else existing["category"]
+    new_page_id = (
+        re.sub(r"[^0-9]", "", payload.meta_page_id.strip())
+        if payload.meta_page_id is not None
+        else str(existing.get("meta_page_id") or "")
+    )
+    new_country = (
+        (payload.meta_country.strip().upper() or "US")[:4]
+        if payload.meta_country is not None
+        else str(existing.get("meta_country") or "US")
+    )
+
+    db.execute(
+        "UPDATE competitors SET name = ?, category = ?, meta_page_id = ?, meta_country = ? WHERE id = ?",
+        [new_name, new_cat, new_page_id, new_country, competitor_id],
+    )
+    run_sql_models(db)
+    row = db.fetch_one("SELECT * FROM stg_competitors WHERE id = ?", [competitor_id])
+    item = _attach_tech_chips(db, [row])[0] if row else {"id": competitor_id}
+    return {"item": item}
+
+
 @api_router.delete("/competitors/{competitor_id}")
 def delete_competitor(competitor_id: str, db: Database = Depends(get_db)) -> dict[str, Any]:
     existing = db.fetch_one("SELECT id, name FROM competitors WHERE id = ?", [competitor_id])
     if not existing:
         raise HTTPException(status_code=404, detail="Competitor not found")
+    db.execute(
+        "DELETE FROM swipe_board_ads WHERE ad_id IN (SELECT id FROM meta_ads WHERE competitor_id = ?)",
+        [competitor_id],
+    )
     for table in [
+        "ad_velocity_snapshots",
+        "meta_ads",
         "email_events",
         "change_events",
         "page_snapshots",
@@ -1128,6 +1214,359 @@ def save_settings(payload: SaveSettingsRequest, db: Database = Depends(get_db)) 
 def reset_demo(db: Database = Depends(get_db)) -> dict[str, Any]:
     stats = seed_demo_data(db, reset=True)
     return {"reset": True, "stats": stats}
+
+
+# ---------- Meta Ad Library, Velocity & Swipe Boards ----------
+
+
+def _format_meta_ad_rows(db: Database, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Serialize Meta ad rows and attach saved swipe board IDs."""
+    serialized = _serialize_rows(rows)
+    if not serialized:
+        return []
+    board_links = db.fetch_all("SELECT ad_id, board_id, note FROM swipe_board_ads")
+    by_ad: dict[str, list[str]] = {}
+    for link in board_links:
+        by_ad.setdefault(str(link["ad_id"]), []).append(str(link["board_id"]))
+
+    for row in serialized:
+        raw_platforms = row.get("publisher_platforms")
+        if isinstance(raw_platforms, str):
+            try:
+                row["publisher_platforms"] = json.loads(raw_platforms)
+            except Exception:
+                row["publisher_platforms"] = ["facebook", "instagram"]
+        row["board_ids"] = by_ad.get(str(row["id"]), [])
+    return serialized
+
+
+def _query_meta_ads(
+    db: Database,
+    competitor_id: str = "all",
+    tier: str = "all",
+    display_format: str = "all",
+    status: str = "active",
+    search: str = "",
+    sort: str = "days_desc",
+) -> list[dict[str, Any]]:
+    clauses: list[str] = []
+    params: list[Any] = []
+
+    if competitor_id and competitor_id != "all":
+        clauses.append("a.competitor_id = ?")
+        params.append(competitor_id)
+    if tier and tier != "all":
+        if tier == "winners_plus":
+            clauses.append("a.winner_tier IN ('winner', 'gold', 'evergreen')")
+        else:
+            clauses.append("a.winner_tier = ?")
+            params.append(tier)
+    if display_format and display_format != "all":
+        clauses.append("UPPER(a.display_format) = ?")
+        params.append(display_format.upper())
+    if status == "active":
+        clauses.append("a.is_active = TRUE")
+    elif status == "inactive":
+        clauses.append("a.is_active = FALSE")
+    if search.strip():
+        like = f"%{search.strip().lower()}%"
+        clauses.append(
+            "(LOWER(a.headline) LIKE ? OR LOWER(a.body) LIKE ? OR LOWER(c.name) LIKE ? OR LOWER(a.cta_text) LIKE ?)"
+        )
+        params.extend([like, like, like, like])
+
+    where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    order_map = {
+        "days_desc": "a.days_running DESC, a.start_date ASC",
+        "newest": "a.start_date DESC",
+        "oldest": "a.start_date ASC",
+    }
+    order_sql = order_map.get(sort, "a.days_running DESC, a.start_date ASC")
+
+    rows = db.fetch_all(
+        f"""
+        SELECT
+            a.*,
+            c.name AS competitor_name,
+            c.domain AS competitor_domain,
+            c.category AS competitor_category
+        FROM meta_ads a
+        JOIN competitors c ON c.id = a.competitor_id
+        {where_sql}
+        ORDER BY {order_sql}
+        LIMIT 300
+        """,
+        params,
+    )
+    return _format_meta_ad_rows(db, rows)
+
+
+@api_router.get("/competitors/{competitor_id}/ads")
+def get_competitor_ads(
+    competitor_id: str,
+    tier: str = Query(default="all"),
+    format: str = Query(default="all"),
+    status: str = Query(default="all"),
+    search: str = Query(default=""),
+    sort: str = Query(default="days_desc"),
+    db: Database = Depends(get_db),
+) -> dict[str, Any]:
+    comp = db.fetch_one("SELECT id, name, meta_page_id, meta_country FROM competitors WHERE id = ?", [competitor_id])
+    if not comp:
+        raise HTTPException(status_code=404, detail="Competitor not found")
+    items = _query_meta_ads(
+        db,
+        competitor_id=competitor_id,
+        tier=tier,
+        display_format=format,
+        status=status,
+        search=search,
+        sort=sort,
+    )
+    summary = db.fetch_one(
+        """
+        SELECT
+            COUNT(*) AS total,
+            COUNT(*) FILTER (WHERE is_active) AS active,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier IN ('winner', 'gold', 'evergreen')) AS winners,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier = 'gold') AS gold,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier = 'evergreen') AS evergreen
+        FROM meta_ads
+        WHERE competitor_id = ?
+        """,
+        [competitor_id],
+    ) or {}
+    return {
+        "items": items,
+        "total": len(items),
+        "summary": {
+            "total": int(summary.get("total") or 0),
+            "active": int(summary.get("active") or 0),
+            "winners": int(summary.get("winners") or 0),
+            "gold": int(summary.get("gold") or 0),
+            "evergreen": int(summary.get("evergreen") or 0),
+        },
+        "meta_page_id": comp.get("meta_page_id") or "",
+        "meta_country": comp.get("meta_country") or "US",
+    }
+
+
+@api_router.post("/competitors/{competitor_id}/ads/sync")
+async def sync_competitor_ads(competitor_id: str, db: Database = Depends(get_db)) -> dict[str, Any]:
+    comp = db.fetch_one("SELECT id FROM competitors WHERE id = ?", [competitor_id])
+    if not comp:
+        raise HTTPException(status_code=404, detail="Competitor not found")
+    return await sync_competitor_meta_ads(db, competitor_id)
+
+
+@api_router.get("/competitors/{competitor_id}/ad-velocity")
+def get_competitor_ad_velocity(
+    competitor_id: str,
+    days: int = Query(default=90, ge=7, le=365),
+    db: Database = Depends(get_db),
+) -> dict[str, Any]:
+    comp = db.fetch_one("SELECT id, name FROM competitors WHERE id = ?", [competitor_id])
+    if not comp:
+        raise HTTPException(status_code=404, detail="Competitor not found")
+    rows = db.fetch_all(
+        """
+        SELECT
+            CAST(snapshot_date AS VARCHAR) AS date,
+            active_ad_count,
+            new_ads_count,
+            stopped_ads_count,
+            winner_count,
+            gold_count,
+            evergreen_count
+        FROM mart_ad_velocity
+        WHERE competitor_id = ?
+          AND snapshot_date >= (
+              SELECT COALESCE(MAX(snapshot_date), CURRENT_DATE) - CAST(? AS INTEGER)
+              FROM mart_ad_velocity
+              WHERE competitor_id = ?
+          )
+        ORDER BY snapshot_date ASC
+        """,
+        [competitor_id, days, competitor_id],
+    )
+    return {"items": _serialize_rows(rows), "days": days}
+
+
+@api_router.get("/ads")
+def list_all_ads(
+    competitor_id: str = Query(default="all"),
+    tier: str = Query(default="all"),
+    format: str = Query(default="all"),
+    status: str = Query(default="active"),
+    search: str = Query(default=""),
+    sort: str = Query(default="days_desc"),
+    db: Database = Depends(get_db),
+) -> dict[str, Any]:
+    items = _query_meta_ads(
+        db,
+        competitor_id=competitor_id,
+        tier=tier,
+        display_format=format,
+        status=status,
+        search=search,
+        sort=sort,
+    )
+    counts = db.fetch_one(
+        """
+        SELECT
+            COUNT(*) FILTER (WHERE is_active) AS active,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier IN ('winner', 'gold', 'evergreen')) AS winners,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier = 'gold') AS gold,
+            COUNT(*) FILTER (WHERE is_active AND winner_tier = 'evergreen') AS evergreen
+        FROM meta_ads
+        """
+    ) or {}
+    return {
+        "items": items,
+        "total": len(items),
+        "summary": {
+            "active": int(counts.get("active") or 0),
+            "winners": int(counts.get("winners") or 0),
+            "gold": int(counts.get("gold") or 0),
+            "evergreen": int(counts.get("evergreen") or 0),
+        },
+    }
+
+
+@api_router.get("/ads/export.csv")
+def export_ads_csv(
+    competitor_id: str = Query(default="all"),
+    tier: str = Query(default="all"),
+    format: str = Query(default="all"),
+    status: str = Query(default="active"),
+    search: str = Query(default=""),
+    db: Database = Depends(get_db),
+) -> StreamingResponse:
+    items = _query_meta_ads(
+        db,
+        competitor_id=competitor_id,
+        tier=tier,
+        display_format=format,
+        status=status,
+        search=search,
+    )
+    cols = [
+        "competitor_name",
+        "competitor_domain",
+        "ad_archive_id",
+        "is_active",
+        "display_format",
+        "winner_tier",
+        "days_running",
+        "headline",
+        "body",
+        "cta_text",
+        "landing_url",
+        "start_date",
+    ]
+    return _csv_response(items, "open-store-spy-meta-ads.csv", columns=cols)
+
+
+@api_router.get("/boards")
+def list_boards(db: Database = Depends(get_db)) -> dict[str, Any]:
+    boards = _serialize_rows(db.fetch_all("SELECT * FROM swipe_boards ORDER BY created_at DESC"))
+    links = db.fetch_all(
+        """
+        SELECT
+            sba.board_id,
+            sba.note,
+            sba.added_at,
+            a.*,
+            c.name AS competitor_name,
+            c.domain AS competitor_domain,
+            c.category AS competitor_category
+        FROM swipe_board_ads sba
+        JOIN meta_ads a ON a.id = sba.ad_id
+        JOIN competitors c ON c.id = a.competitor_id
+        ORDER BY sba.added_at DESC
+        """
+    )
+    formatted_links = _format_meta_ad_rows(db, links)
+    by_board: dict[str, list[dict[str, Any]]] = {}
+    for row in formatted_links:
+        by_board.setdefault(str(row["board_id"]), []).append(row)
+
+    for b in boards:
+        ads_for_board = by_board.get(str(b["id"]), [])
+        b["ads"] = ads_for_board
+        b["ad_count"] = len(ads_for_board)
+        b["ad_ids"] = [a["id"] for a in ads_for_board]
+    return {"items": boards, "total": len(boards)}
+
+
+@api_router.post("/boards")
+def create_board(payload: CreateBoardRequest, db: Database = Depends(get_db)) -> dict[str, Any]:
+    board_id = f"board-{uuid.uuid4().hex[:10]}"
+    now = datetime.now(timezone.utc)
+    db.execute(
+        "INSERT INTO swipe_boards (id, name, description, created_at) VALUES (?, ?, ?, ?)",
+        [board_id, payload.name.strip(), payload.description.strip(), now],
+    )
+    row = db.fetch_one("SELECT * FROM swipe_boards WHERE id = ?", [board_id])
+    item = _serialize_rows([row])[0] if row else {"id": board_id}
+    item["ads"] = []
+    item["ad_count"] = 0
+    item["ad_ids"] = []
+    return {"item": item}
+
+
+@api_router.patch("/boards/{board_id}")
+def update_board(board_id: str, payload: UpdateBoardRequest, db: Database = Depends(get_db)) -> dict[str, Any]:
+    existing = db.fetch_one("SELECT * FROM swipe_boards WHERE id = ?", [board_id])
+    if not existing:
+        raise HTTPException(status_code=404, detail="Swipe board not found")
+    new_name = payload.name.strip() if payload.name is not None and payload.name.strip() else existing["name"]
+    new_desc = payload.description.strip() if payload.description is not None else existing["description"]
+    db.execute("UPDATE swipe_boards SET name = ?, description = ? WHERE id = ?", [new_name, new_desc, board_id])
+    row = db.fetch_one("SELECT * FROM swipe_boards WHERE id = ?", [board_id])
+    return {"item": _serialize_rows([row])[0] if row else {"id": board_id}}
+
+
+@api_router.delete("/boards/{board_id}")
+def delete_board(board_id: str, db: Database = Depends(get_db)) -> dict[str, Any]:
+    existing = db.fetch_one("SELECT id FROM swipe_boards WHERE id = ?", [board_id])
+    if not existing:
+        raise HTTPException(status_code=404, detail="Swipe board not found")
+    db.execute("DELETE FROM swipe_board_ads WHERE board_id = ?", [board_id])
+    db.execute("DELETE FROM swipe_boards WHERE id = ?", [board_id])
+    return {"deleted": True, "id": board_id}
+
+
+@api_router.post("/boards/{board_id}/ads")
+def save_ad_to_board(board_id: str, payload: SaveBoardAdRequest, db: Database = Depends(get_db)) -> dict[str, Any]:
+    board = db.fetch_one("SELECT id FROM swipe_boards WHERE id = ?", [board_id])
+    if not board:
+        raise HTTPException(status_code=404, detail="Swipe board not found")
+    ad = db.fetch_one("SELECT id FROM meta_ads WHERE id = ?", [payload.ad_id])
+    if not ad:
+        raise HTTPException(status_code=404, detail="Ad not found")
+    now = datetime.now(timezone.utc)
+    existing = db.fetch_one(
+        "SELECT 1 FROM swipe_board_ads WHERE board_id = ? AND ad_id = ?",
+        [board_id, payload.ad_id],
+    )
+    if existing:
+        db.execute(
+            "UPDATE swipe_board_ads SET note = ?, added_at = ? WHERE board_id = ? AND ad_id = ?",
+            [payload.note.strip(), now, board_id, payload.ad_id],
+        )
+        return {"saved": True, "action": "updated", "board_id": board_id, "ad_id": payload.ad_id}
+    db.execute(
+        "INSERT INTO swipe_board_ads (board_id, ad_id, note, added_at) VALUES (?, ?, ?, ?)",
+        [board_id, payload.ad_id, payload.note.strip(), now],
+    )
+    return {"saved": True, "action": "added", "board_id": board_id, "ad_id": payload.ad_id}
+
+
+@api_router.delete("/boards/{board_id}/ads/{ad_id}")
+def remove_ad_from_board(board_id: str, ad_id: str, db: Database = Depends(get_db)) -> dict[str, Any]:
+    db.execute("DELETE FROM swipe_board_ads WHERE board_id = ? AND ad_id = ?", [board_id, ad_id])
+    return {"removed": True, "board_id": board_id, "ad_id": ad_id}
 
 
 # ---------- Inbound Webhook (changedetection.io) ----------

@@ -25,7 +25,9 @@ CREATE TABLE IF NOT EXISTS competitors (
     ssl_issuer VARCHAR DEFAULT '',
     hosting VARCHAR DEFAULT '',
     theme_name VARCHAR DEFAULT '',
-    changedetection_watch_ids VARCHAR DEFAULT '[]'
+    changedetection_watch_ids VARCHAR DEFAULT '[]',
+    meta_page_id VARCHAR DEFAULT '',
+    meta_country VARCHAR DEFAULT 'US'
 );
 
 CREATE TABLE IF NOT EXISTS catalog_snapshots (
@@ -146,6 +148,57 @@ CREATE TABLE IF NOT EXISTS alert_rules (
     enabled BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS meta_ads (
+    id VARCHAR PRIMARY KEY,
+    competitor_id VARCHAR NOT NULL,
+    ad_archive_id VARCHAR NOT NULL,
+    page_id VARCHAR DEFAULT '',
+    page_name VARCHAR DEFAULT '',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    display_format VARCHAR DEFAULT 'IMAGE',
+    body VARCHAR DEFAULT '',
+    headline VARCHAR DEFAULT '',
+    cta_text VARCHAR DEFAULT '',
+    landing_url VARCHAR DEFAULT '',
+    media_type VARCHAR DEFAULT 'image',
+    media_url VARCHAR DEFAULT '',
+    thumb_url VARCHAR DEFAULT '',
+    publisher_platforms VARCHAR DEFAULT '["facebook","instagram"]',
+    start_date TIMESTAMP,
+    end_date TIMESTAMP,
+    days_running INTEGER NOT NULL DEFAULT 0,
+    winner_tier VARCHAR NOT NULL DEFAULT 'new',
+    first_seen_at TIMESTAMP NOT NULL,
+    last_seen_at TIMESTAMP NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ad_velocity_snapshots (
+    id VARCHAR PRIMARY KEY,
+    competitor_id VARCHAR NOT NULL,
+    scanned_at TIMESTAMP NOT NULL,
+    active_ad_count INTEGER NOT NULL DEFAULT 0,
+    new_ads_count INTEGER NOT NULL DEFAULT 0,
+    stopped_ads_count INTEGER NOT NULL DEFAULT 0,
+    winner_count INTEGER NOT NULL DEFAULT 0,
+    gold_count INTEGER NOT NULL DEFAULT 0,
+    evergreen_count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS swipe_boards (
+    id VARCHAR PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    description VARCHAR DEFAULT '',
+    created_at TIMESTAMP NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS swipe_board_ads (
+    board_id VARCHAR NOT NULL,
+    ad_id VARCHAR NOT NULL,
+    note VARCHAR DEFAULT '',
+    added_at TIMESTAMP NOT NULL,
+    PRIMARY KEY (board_id, ad_id)
+);
 """
 
 
@@ -175,9 +228,12 @@ class Database:
         self.init_schema()
 
     def init_schema(self) -> None:
-        """Create base tables if missing."""
+        """Create base tables if missing and apply lightweight column upgrades."""
         with self._lock:
             self._conn.execute(SCHEMA_SQL)
+            # Idempotent upgrades for existing DuckDB databases
+            self._conn.execute("ALTER TABLE competitors ADD COLUMN IF NOT EXISTS meta_page_id VARCHAR DEFAULT ''")
+            self._conn.execute("ALTER TABLE competitors ADD COLUMN IF NOT EXISTS meta_country VARCHAR DEFAULT 'US'")
 
     def execute(self, sql: str, params: Sequence[Any] | None = None) -> None:
         """Execute a mutating SQL statement."""
@@ -218,6 +274,10 @@ class Database:
     def clear_all_data(self) -> None:
         """Delete all rows from operational tables (used for demo reset)."""
         tables = [
+            "swipe_board_ads",
+            "swipe_boards",
+            "ad_velocity_snapshots",
+            "meta_ads",
             "alert_rules",
             "email_events",
             "change_events",

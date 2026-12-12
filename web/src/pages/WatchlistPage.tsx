@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Cpu,
   Download,
+  Flame,
   Loader2,
   Package,
   Percent,
@@ -120,7 +121,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Competitor Watchlist</h1>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Track DTC store catalogs, pricing shifts, tech stack swaps, and offer page changes in one place.
+            Free Trendtrack alternative — track DTC store catalogs, pricing shifts, tech swaps, page diffs, and live Meta ads in one place.
           </p>
         </div>
 
@@ -184,12 +185,19 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
       )}
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <KpiCard
           label="Tracked Stores"
           value={kpis ? String(kpis.tracked_stores) : '—'}
           sub={`${kpis?.total_products ?? 0} active SKUs`}
           Icon={Store}
+        />
+        <KpiCard
+          label="Active Meta Ads"
+          value={kpis ? String(kpis.active_ads_count ?? 0) : '—'}
+          sub={`${kpis?.winner_ads_count ?? 0} winners (30d+)`}
+          Icon={Flame}
+          accent="text-indigo-400"
         />
         <KpiCard
           label={`Changes (${days}d)`}
@@ -409,7 +417,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
                 </div>
 
                 {/* Store Metrics Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg bg-slate-50 dark:bg-obsidian-950/70 border border-slate-100 dark:border-obsidian-800/80 p-2.5">
+                <div className="mt-4 grid grid-cols-4 gap-2 rounded-lg bg-slate-50 dark:bg-obsidian-950/70 border border-slate-100 dark:border-obsidian-800/80 p-2.5">
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       Products
@@ -425,6 +433,24 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
                     </p>
                     <p className="mt-0.5 text-sm font-semibold tabular-nums">
                       ${comp.avg_price.toFixed(0)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                      Live Ads
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums text-indigo-400">
+                      {comp.active_ads_count ?? 0}
+                      {(comp.ads_velocity_7d ?? 0) !== 0 && (
+                        <span
+                          className={`text-[10px] font-semibold ${
+                            (comp.ads_velocity_7d ?? 0) > 0 ? 'text-emerald-400' : 'text-rose-400'
+                          }`}
+                        >
+                          {(comp.ads_velocity_7d ?? 0) > 0 ? '+' : ''}
+                          {comp.ads_velocity_7d}
+                        </span>
+                      )}
                     </p>
                   </div>
                   <div>

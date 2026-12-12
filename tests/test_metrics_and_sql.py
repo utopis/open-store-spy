@@ -152,9 +152,9 @@ def test_email_parser_and_shopify_product_parser():
 
 def test_sql_models_execute_and_produce_valid_marts(seeded_db):
     executed = run_sql_models(seeded_db)
-    assert len(executed) == 6
+    assert len(executed) == 7
     assert executed[0].startswith("01_")
-    assert executed[-1].startswith("06_")
+    assert executed[-1].startswith("07_")
 
     comp_rows = seeded_db.fetch_all("SELECT * FROM stg_competitors")
     assert len(comp_rows) == 6

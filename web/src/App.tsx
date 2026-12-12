@@ -3,8 +3,10 @@ import {
   Activity,
   ArrowUpRight,
   Bell,
+  Bookmark,
   Cpu,
   Eye,
+  Flame,
   Menu,
   Moon,
   Percent,
@@ -14,16 +16,18 @@ import {
   X,
 } from 'lucide-react';
 import { api } from './api';
+import { AdGalleryPage } from './pages/AdGalleryPage';
 import { AlertsPage } from './pages/AlertsPage';
 import { ChangeFeedPage } from './pages/ChangeFeedPage';
 import { PricePromoPage } from './pages/PricePromoPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StoreDetailPage } from './pages/StoreDetailPage';
+import { SwipeBoardsPage } from './pages/SwipeBoardsPage';
 import { TechLeaderboardPage } from './pages/TechLeaderboardPage';
 import { WatchlistPage } from './pages/WatchlistPage';
 import type { AppMode } from './types';
 
-type RouteKey = 'watchlist' | 'changes' | 'pricing' | 'tech' | 'alerts' | 'settings';
+type RouteKey = 'watchlist' | 'ads' | 'boards' | 'changes' | 'pricing' | 'tech' | 'alerts' | 'settings';
 
 const NAV_ITEMS: Array<{
   key: RouteKey;
@@ -31,6 +35,8 @@ const NAV_ITEMS: Array<{
   Icon: React.ComponentType<{ className?: string }>;
 }> = [
   { key: 'watchlist', label: 'Watchlist', Icon: Eye },
+  { key: 'ads', label: 'Ad Gallery', Icon: Flame },
+  { key: 'boards', label: 'Swipe Boards', Icon: Bookmark },
   { key: 'changes', label: 'Change Feed', Icon: Activity },
   { key: 'pricing', label: 'Price & Promo', Icon: Percent },
   { key: 'tech', label: 'Tech Leaderboard', Icon: Cpu },
@@ -43,7 +49,10 @@ export const App: React.FC = () => {
   const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
   const [mode, setMode] = useState<AppMode>('demo');
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('oss_theme');
+    const saved =
+      localStorage.getItem('oss_theme') ??
+      localStorage.getItem('ot_theme') ??
+      localStorage.getItem('ft_theme');
     return saved ? saved === 'dark' : true;
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -188,7 +197,7 @@ export const App: React.FC = () => {
           </a>
 
           <p className="text-[10px] text-slate-400 dark:text-zinc-500 leading-relaxed">
-            Open Store Spy · Self-hosted Store Spy · $0/mo · MIT
+            Open Store Spy · Free Trendtrack alternative · $0/mo · MIT
           </p>
         </div>
       </aside>
@@ -251,6 +260,10 @@ export const App: React.FC = () => {
             />
           ) : route === 'watchlist' ? (
             <WatchlistPage onSelectStore={openStore} onModeRefresh={() => void refreshHealth()} />
+          ) : route === 'ads' ? (
+            <AdGalleryPage onSelectStore={openStore} />
+          ) : route === 'boards' ? (
+            <SwipeBoardsPage onSelectStore={openStore} />
           ) : route === 'changes' ? (
             <ChangeFeedPage onSelectStore={openStore} />
           ) : route === 'pricing' ? (

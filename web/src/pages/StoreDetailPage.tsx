@@ -6,26 +6,41 @@ import {
   Download,
   ExternalLink,
   FileDiff,
+  Flame,
   Globe,
   History,
   Loader2,
   Mail,
   Package,
   RefreshCw,
+  Save,
   Search,
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { api, formatDateShort, formatRelativeDate } from '../api';
+import { AdCard } from '../components/AdCard';
 import { EVENT_TYPE_OPTIONS, EventBadge } from '../components/EventBadge';
 import { Sparkline } from '../components/Sparkline';
 import type {
+  AdVelocityPoint,
   ChangeEvent,
   CompetitorItem,
   EmailCalendarPoint,
   EmailItem,
+  MetaAdItem,
   PageComparison,
   ProductItem,
+  SwipeBoard,
   TechChip,
 } from '../types';
 
@@ -35,7 +50,7 @@ interface StoreDetailPageProps {
   onDeleted: () => void;
 }
 
-type TabKey = 'products' | 'timeline' | 'diffs' | 'tech' | 'emails';
+type TabKey = 'products' | 'ads' | 'timeline' | 'diffs' | 'tech' | 'emails';
 
 export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
   competitorId,
@@ -51,6 +66,16 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
   const [comparisons, setComparisons] = useState<PageComparison[]>([]);
   const [emails, setEmails] = useState<EmailItem[]>([]);
   const [emailCal, setEmailCal] = useState<EmailCalendarPoint[]>([]);
+  const [metaAds, setMetaAds] = useState<MetaAdItem[]>([]);
+  const [adSummary, setAdSummary] = useState({ total: 0, active: 0, winners: 0, gold: 0, evergreen: 0 });
+  const [adVelocity, setAdVelocity] = useState<AdVelocityPoint[]>([]);
+  const [boards, setBoards] = useState<SwipeBoard[]>([]);
+  const [adTier, setAdTier] = useState('all');
+  const [adFormat, setAdFormat] = useState('all');
+  const [adSearch, setAdSearch] = useState('');
+  const [metaPageInput, setMetaPageInput] = useState('');
+  const [savingPageId, setSavingPageId] = useState(false);
+  const [syncingAds, setSyncingAds] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -69,7 +94,7 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
     setLoading(true);
     setError('');
     try {
-      const [detail, prodRes, tlRes, pageRes, emailRes] = await Promise.all([
+      const [detail, prodRes, tlRes, pageRes, emailRes, adsRes, velRes, boardsRes] = await Promise.all([
         api.getCompetitorDetail(competitorId),
         api.getCompetitorProducts(competitorId, {
           search: prodSearch,
@@ -80,8 +105,12 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
         api.getCompetitorTimeline(competitorId, timelineFilter, 90),
         api.getCompetitorPages(competitorId),
         api.getCompetitorEmails(competitorId),
+        api.getCompetitorAds(competitorId, { tier: adTier, format: adFormat, search: adSearch }),
+        api.getCompetitorAdVelocity(competitorId, 90),
+        api.getBoards(),
       ]);
       setComp(detail.competitor);
+      setMetaPageInput(detail.competitor.meta_page_id ?? '');
       setTechStack(detail.tech_stack);
       setTechHistory(detail.tech_history);
       setProducts(prodRes.items);
@@ -89,6 +118,10 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
       setComparisons(pageRes.comparisons);
       setEmails(emailRes.emails);
       setEmailCal(emailRes.calendar);
+      setMetaAds(adsRes.items);
+      setAdSummary(adsRes.summary);
+      setAdVelocity(velRes.items);
+      setBoards(boardsRes.items);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load store intelligence');
     } finally {
@@ -113,6 +146,46 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
       .then((r) => setTimeline(r.items))
       .catch((err) => setError(err instanceof Error ? err.message : 'Failed to filter timeline'));
   }, [timelineFilter]);
+
+  useEffect(() => {
+    void api
+      .getCompetitorAds(competitorId, { tier: adTier, format: adFormat, search: adSearch })
+      .then((r) => {
+        setMetaAds(r.items);
+        setAdSummary(r.summary);
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : 'Failed to filter Meta ads'));
+  }, [adTier, adFormat, adSearch]);
+
+  const handleSaveMetaPageId = async () => {
+    setSavingPageId(true);
+    try {
+      const res = await api.updateCompetitor(competitorId, { meta_page_id: metaPageInput.trim() });
+      setComp(res.item);
+      setScanMsg({ type: 'info', text: 'Updated Meta Page ID.' });
+    } catch (err) {
+      setScanMsg({ type: 'error', text: err instanceof Error ? err.message : 'Failed to update Meta Page ID' });
+    } finally {
+      setSavingPageId(false);
+    }
+  };
+
+  const handleSyncMetaAds = async () => {
+    setSyncingAds(true);
+    setScanMsg(null);
+    try {
+      const res = await api.syncCompetitorAds(competitorId);
+      setScanMsg({
+        type: res.status === 'warning' || res.status === 'missing_page_id' ? 'error' : 'info',
+        text: res.message || `Synced ${res.ads_synced ?? 0} Meta ads.`,
+      });
+      await loadAll();
+    } catch (err) {
+      setScanMsg({ type: 'error', text: err instanceof Error ? err.message : 'Meta ad sync failed' });
+    } finally {
+      setSyncingAds(false);
+    }
+  };
 
   const toggleSort = (col: string) => {
     if (sortBy === col) {
@@ -283,6 +356,7 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
         {(
           [
             { key: 'products', label: `Products (${products.length})`, Icon: Package },
+            { key: 'ads', label: `Meta Ads & Velocity (${adSummary.active})`, Icon: Flame },
             { key: 'timeline', label: `Timeline (${timeline.length})`, Icon: History },
             { key: 'diffs', label: `Page Diffs (${comparisons.length})`, Icon: FileDiff },
             { key: 'tech', label: `Tech Stack (${techStack.length})`, Icon: Cpu },
@@ -303,6 +377,176 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
           </button>
         ))}
       </div>
+
+      {/* Tab 2: Meta Ads & Velocity */}
+      {tab === 'ads' && (
+        <div className="space-y-5">
+          {/* Meta Page ID & Sync Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-slate-600 dark:text-zinc-400">Meta Page ID:</span>
+              <input
+                type="text"
+                placeholder="Numeric Page ID"
+                value={metaPageInput}
+                onChange={(e) => setMetaPageInput(e.target.value)}
+                className="w-44 rounded-lg border border-slate-200 dark:border-obsidian-700 bg-slate-50 dark:bg-obsidian-950 px-2.5 py-1 text-xs font-mono outline-none focus:border-accent"
+              />
+              <button
+                onClick={() => void handleSaveMetaPageId()}
+                disabled={savingPageId}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-obsidian-700 px-2.5 py-1 text-xs font-medium hover:border-accent"
+              >
+                <Save className="h-3 w-3" /> Save ID
+              </button>
+            </div>
+            <button
+              onClick={() => void handleSyncMetaAds()}
+              disabled={syncingAds}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${syncingAds ? 'animate-spin' : ''}`} />
+              Sync Meta Ads
+            </button>
+          </div>
+
+          {/* Ad Summary KPIs + Velocity Chart */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { label: 'Active Ads', value: adSummary.active, tone: 'text-accent' },
+                { label: 'Winners (30d+)', value: adSummary.winners, tone: 'text-indigo-400' },
+                { label: 'Gold (60–89d)', value: adSummary.gold, tone: 'text-amber-400' },
+                { label: 'Evergreen (90d+)', value: adSummary.evergreen, tone: 'text-emerald-400' },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 p-3.5 flex flex-col justify-between"
+                >
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">{stat.label}</span>
+                  <span className={`mt-2 text-2xl font-bold tabular-nums ${stat.tone}`}>{stat.value}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-2 rounded-xl border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <div>
+                  <h3 className="text-xs font-semibold">Active Meta Ad Count &amp; Velocity (90d)</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    Tracks active ad volume vs. 30d+ proven winners over time
+                  </p>
+                </div>
+              </div>
+              <div className="h-44 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={adVelocity} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="adVelGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#6366f1" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fontSize: 10, fill: '#71717a' }}
+                      tickFormatter={(v: string) => v.slice(5)}
+                    />
+                    <YAxis tick={{ fontSize: 10, fill: '#71717a' }} allowDecimals={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#111118',
+                        borderColor: '#272736',
+                        borderRadius: '8px',
+                        fontSize: '12px',
+                        color: '#f4f4f5',
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="active_ad_count"
+                      name="Active Ads"
+                      stroke="#6366f1"
+                      strokeWidth={2}
+                      fill="url(#adVelGrad)"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="winner_count"
+                      name="Winners (30d+)"
+                      stroke="#10b981"
+                      strokeWidth={1.5}
+                      fill="none"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Ad Filters */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { key: 'all', label: 'All' },
+                { key: 'winners_plus', label: 'Winners 30d+' },
+                { key: 'evergreen', label: 'Evergreen 90d+' },
+                { key: 'gold', label: 'Gold 60d+' },
+                { key: 'testing', label: 'Testing' },
+                { key: 'new', label: 'New' },
+              ].map((t) => (
+                <button
+                  key={t.key}
+                  onClick={() => setAdTier(t.key)}
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                    adTier === t.key
+                      ? 'bg-accent text-white'
+                      : 'border border-slate-200 dark:border-obsidian-700 text-slate-600 dark:text-zinc-400 hover:border-accent'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search ad copy..."
+                  value={adSearch}
+                  onChange={(e) => setAdSearch(e.target.value)}
+                  className="rounded-lg border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 pl-8 pr-3 py-1.5 text-xs outline-none focus:border-accent"
+                />
+              </div>
+              <select
+                value={adFormat}
+                onChange={(e) => setAdFormat(e.target.value)}
+                className="rounded-lg border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 px-2.5 py-1.5 text-xs outline-none focus:border-accent"
+              >
+                <option value="all">All Formats</option>
+                <option value="VIDEO">Video</option>
+                <option value="IMAGE">Image</option>
+                <option value="CAROUSEL">Carousel</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Creative Gallery Grid */}
+          {metaAds.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 dark:border-obsidian-700 p-10 text-center text-xs text-slate-500 dark:text-zinc-400">
+              No Meta ads found for these filters. Attach a Meta Page ID above and click <strong>Sync Meta Ads</strong>.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {metaAds.map((ad) => (
+                <AdCard key={ad.id} ad={ad} boards={boards} onBoardChanged={() => void loadAll()} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Tab 1: Products + Sparklines */}
       {tab === 'products' && (

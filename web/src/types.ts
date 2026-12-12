@@ -7,6 +7,7 @@ export interface HealthResponse {
   competitors_count: number;
   products_count: number;
   events_count: number;
+  active_ads_count?: number;
 }
 
 export interface TechChip {
@@ -32,6 +33,8 @@ export interface CompetitorItem {
   ssl_issuer: string;
   hosting: string;
   theme_name: string;
+  meta_page_id?: string;
+  meta_country?: string;
   product_count: number;
   avg_price: number;
   median_price: number;
@@ -39,6 +42,10 @@ export interface CompetitorItem {
   avg_discount_pct: number;
   collections_count: number;
   tech_count: number;
+  active_ads_count?: number;
+  winner_ads_count?: number;
+  evergreen_ads_count?: number;
+  ads_velocity_7d?: number;
   last_event_type: string | null;
   last_event_title: string | null;
   last_change_at: string | null;
@@ -73,6 +80,8 @@ export interface DashboardOverview {
     avg_catalog_price: number;
     active_sale_skus: number;
     avg_discount_pct: number;
+    active_ads_count?: number;
+    winner_ads_count?: number;
     total_events: number;
     new_launches: number;
     price_promo_moves: number;
@@ -212,4 +221,56 @@ export interface SettingsResponse {
   scan_cron_hour: number;
   database_path: string;
   integrations: IntegrationSpec[];
+}
+
+export type WinnerTier = 'new' | 'testing' | 'winner' | 'gold' | 'evergreen';
+
+export interface MetaAdItem {
+  id: string;
+  competitor_id: string;
+  competitor_name?: string;
+  competitor_domain?: string;
+  competitor_category?: string;
+  ad_archive_id: string;
+  page_id: string;
+  page_name: string;
+  is_active: boolean;
+  display_format: string;
+  body: string;
+  headline: string;
+  cta_text: string;
+  landing_url: string;
+  media_type: string;
+  media_url: string;
+  thumb_url: string;
+  publisher_platforms: string[];
+  start_date: string | null;
+  end_date: string | null;
+  days_running: number;
+  winner_tier: WinnerTier | string;
+  first_seen_at: string;
+  last_seen_at: string;
+  board_ids: string[];
+  note?: string;
+  added_at?: string;
+}
+
+export interface AdVelocityPoint {
+  date: string;
+  active_ad_count: number;
+  new_ads_count: number;
+  stopped_ads_count: number;
+  winner_count: number;
+  gold_count: number;
+  evergreen_count: number;
+}
+
+export interface SwipeBoard {
+  id: string;
+  name: string;
+  description: string;
+  created_at: string;
+  ad_count: number;
+  ad_ids: string[];
+  ads: MetaAdItem[];
 }

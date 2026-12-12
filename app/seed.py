@@ -12,7 +12,9 @@ import random
 from datetime import datetime, timedelta, timezone
 from statistics import median
 from typing import Any
+from urllib.parse import quote
 
+from app.collectors.meta_ads import classify_winner_tier
 from app.collectors.page_watcher import build_unified_diff, compute_content_hash
 from app.db import Database, get_db
 from app.sql_runner import run_sql_models
@@ -436,16 +438,58 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
     price_hist_rows: list[tuple[Any, ...]] = []
     event_rows: list[tuple[Any, ...]] = []
     email_rows: list[tuple[Any, ...]] = []
+    meta_ad_rows: list[tuple[Any, ...]] = []
+    ad_velocity_rows: list[tuple[Any, ...]] = []
 
-    for brand in DEMO_BRANDS:
+    def _svg_creative_thumb(brand_name: str, hook: str, fmt: str, accent: str, days: int) -> str:
+        safe_brand = brand_name.upper().replace("&", "&amp;").replace("<", "").replace(">", "")[:26]
+        safe_hook = hook.replace("&", "&amp;").replace("<", "").replace(">", "")[:42]
+        badge = f"{fmt} · {days}d LIVE"
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">'
+            f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0%" stop-color="#0b0f19"/><stop offset="100%" stop-color="{accent}" stop-opacity="0.35"/>'
+            f'</linearGradient></defs>'
+            f'<rect width="600" height="420" fill="#090c14"/>'
+            f'<rect width="600" height="420" fill="url(#g)"/>'
+            f'<rect x="28" y="28" width="152" height="28" rx="14" fill="{accent}" fill-opacity="0.22" stroke="{accent}" stroke-opacity="0.5"/>'
+            f'<text x="42" y="47" fill="#f4f4f5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">{badge}</text>'
+            f'<text x="28" y="190" fill="#a1a1aa" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">{safe_brand}</text>'
+            f'<text x="28" y="232" fill="#ffffff" font-family="Inter,system-ui,sans-serif" font-size="24" font-weight="700">{safe_hook}</text>'
+            f'<rect x="28" y="346" width="140" height="36" rx="8" fill="{accent}"/>'
+            f'<text x="58" y="369" fill="#ffffff" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">SHOP NOW</text>'
+            f'</svg>'
+        )
+        return "data:image/svg+xml;utf8," + quote(svg)
+
+    brand_accents = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6"]
+    ad_angles = [
+        ("UGC Founder Story", "VIDEO", "Why 40,000+ customers switched to our {prod} in 2026.", "Stop overpaying for {cat} that tarnishes or quits after 30 days. Our {prod} is engineered for daily wear with a 60-day guarantee."),
+        ("3 Reasons Why", "VIDEO", "3 reasons our {prod} keeps selling out every month", "1) Clinical/studio-grade materials 2) Zero markup retail pricing 3) 4.9★ across thousands of verified buyers. Tap to claim today's bundle."),
+        ("Before & After Proof", "IMAGE", "See the difference after 14 days with {prod}", "Real customer results — no filters, no gimmicks. Grab {prod} today and unlock free express shipping on orders $100+."),
+        ("Us vs. Them Comparison", "IMAGE", "Why pay 3x more at department stores?", "Same factory-grade quality, half the price. Compare our {prod} side by side and see why 87% of buyers come back for a second order."),
+        ("Bundle Offer Carousel", "CAROUSEL", "Build your {cat} bundle & save up to 25%", "Mix and match our top-rated {prod} with complimentary gifts on tiered orders. Limited archive inventory."),
+        ("TikTok Made Me Buy It", "VIDEO", "The {prod} everyone on your feed is talking about", "We restocked 4 times this quarter. Order yours before this batch sells out again."),
+        ("Founder Breakdown", "VIDEO", "How we engineered {prod} from scratch", "Most {cat} brands cut corners on materials. Here's the exact breakdown of what goes into every {prod}."),
+        ("Social Proof Collage", "IMAGE", "\"Hands down the best {cat} purchase I made all year\"", "Over 15,000 five-star reviews can't be wrong. Try {prod} risk-free with 30-day exchanges."),
+        ("Flash Drop Announcement", "CAROUSEL", "Archive Event: 20% off {prod} ends Sunday", "Our biggest seasonal drop is live. Tap Shop Now to lock in early access before sizes sell out."),
+        ("Problem / Agitate / Solve", "VIDEO", "Still dealing with cheap {cat}?", "Upgrade once to {prod} and never look back. Backed by our lifetime quality promise."),
+        ("Unboxing ASMR", "VIDEO", "POV: Your {prod} order just landed", "Unboxing the #1 bestseller in {cat}. Tap below to see current colors and bundle savings."),
+        ("Retargeting Offer", "IMAGE", "Still thinking about {prod}? Take 15% off today", "Your cart is waiting — complete your order today and get free 2-day shipping."),
+    ]
+    ctas = ["Shop Now", "Learn More", "Get Offer", "Order Now"]
+
+    for brand_idx, brand in enumerate(DEMO_BRANDS):
         cid = brand["id"]
+        meta_page_id = str(104829103847101 + brand_idx)
+        accent = brand_accents[brand_idx % len(brand_accents)]
         created_at = now - timedelta(days=days_total)
         db.execute(
             """
             INSERT INTO competitors
                 (id, domain, name, category, store_url, status, is_demo, created_at, last_scanned_at,
-                 dns_provider, ssl_issuer, hosting, theme_name, changedetection_watch_ids)
-            VALUES (?, ?, ?, ?, ?, 'active', TRUE, ?, ?, ?, ?, ?, ?, '[]')
+                 dns_provider, ssl_issuer, hosting, theme_name, changedetection_watch_ids, meta_page_id, meta_country)
+            VALUES (?, ?, ?, ?, ?, 'active', TRUE, ?, ?, ?, ?, ?, ?, '[]', ?, 'US')
             """,
             [
                 cid,
@@ -459,6 +503,7 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
                 brand["ssl_issuer"],
                 brand["hosting"],
                 brand["theme_name"],
+                meta_page_id,
             ],
         )
 
@@ -876,6 +921,103 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
                     )
                     total_events += 1
 
+        # Seed Meta Ad Library creatives (12 ads per brand spanning New -> Evergreen)
+        tier_days = [118, 96, 74, 65, 48, 37, 32, 21, 14, 9, 4, 2]
+        brand_products = brand["products"]
+        for ad_idx, days_run in enumerate(tier_days):
+            angle_name, fmt, headline_tmpl, body_tmpl = ad_angles[ad_idx % len(ad_angles)]
+            prod_title = brand_products[ad_idx % len(brand_products)][0]
+            prod_handle = _slugify(prod_title)
+            is_active = ad_idx != 9  # 11 active, 1 recently stopped
+            start_dt = now - timedelta(days=days_run)
+            end_dt = None if is_active else (now - timedelta(days=2))
+            eff_days = days_run if is_active else max(1, days_run - 2)
+            tier = classify_winner_tier(eff_days)
+            headline = headline_tmpl.format(prod=prod_title, cat=brand["category"])
+            body = body_tmpl.format(prod=prod_title, cat=brand["category"])
+            cta = ctas[(brand_idx + ad_idx) % len(ctas)]
+            thumb = _svg_creative_thumb(brand["name"], angle_name, fmt, accent, eff_days)
+            ad_id = f"ad-{cid}-{ad_idx + 1:02d}"
+            archive_id = str(980000000000 + brand_idx * 1000 + ad_idx + 1)
+            platforms = ["facebook", "instagram"] if ad_idx % 3 != 0 else ["facebook", "instagram", "audience_network"]
+            meta_ad_rows.append(
+                (
+                    ad_id,
+                    cid,
+                    archive_id,
+                    meta_page_id,
+                    brand["name"],
+                    is_active,
+                    fmt,
+                    body,
+                    headline,
+                    cta,
+                    f"https://{brand['domain']}/products/{prod_handle}",
+                    fmt.lower(),
+                    thumb,
+                    thumb,
+                    json.dumps(platforms),
+                    start_dt,
+                    end_dt,
+                    eff_days,
+                    tier,
+                    start_dt,
+                    now if is_active else end_dt,
+                )
+            )
+
+        # Seed 90 days of Meta ad velocity snapshots (scaling waves + promo spikes)
+        base_active = 14 + brand_idx * 4
+        prev_cnt = base_active
+        for day_offset in range(days_total, -1, -1):
+            snap_dt = now - timedelta(days=day_offset)
+            trend = int((days_total - day_offset) * (0.14 if brand_idx % 2 == 0 else 0.08))
+            promo_boost = 0
+            for p_start, p_end, _pct in brand["promo_windows"]:
+                if p_start <= day_offset <= p_end:
+                    promo_boost = 6
+            jitter = rng.randint(-1, 2)
+            active_cnt = max(6, base_active + trend + promo_boost + jitter)
+            new_cnt = max(0, active_cnt - prev_cnt + rng.randint(0, 2))
+            stopped_cnt = max(0, prev_cnt - active_cnt + rng.randint(0, 1))
+            prev_cnt = active_cnt
+            win_cnt = max(2, int(active_cnt * 0.34))
+            gold_cnt = max(1, int(active_cnt * 0.16))
+            evergreen_cnt = max(1, int(active_cnt * 0.09))
+            ad_velocity_rows.append(
+                (
+                    f"av-{cid}-{day_offset}",
+                    cid,
+                    snap_dt,
+                    active_cnt,
+                    new_cnt,
+                    stopped_cnt,
+                    win_cnt,
+                    gold_cnt,
+                    evergreen_cnt,
+                )
+            )
+
+        # Emit a recent Meta Ad Surge event into the unified Change Feed
+        surge_dt = now - timedelta(days=3 + brand_idx, hours=4)
+        event_rows.append(
+            (
+                f"ev-adsurge-{cid}",
+                cid,
+                "ad_surge",
+                "high",
+                f"Meta Ad Surge: +{5 + brand_idx} new creatives launched",
+                f"{brand['name']} scaled active Meta ads to {prev_cnt} live creatives ({max(2, int(prev_cnt * 0.34))} running 30d+).",
+                meta_page_id,
+                str(max(6, prev_cnt - (5 + brand_idx))),
+                str(prev_cnt),
+                "",
+                json.dumps({"new_ads": 5 + brand_idx, "source": "meta-ad-library"}),
+                surge_dt,
+            )
+        )
+        total_events += 1
+
     # Batch inserts
     db.executemany(
         """
@@ -909,6 +1051,69 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
         """,
         email_rows,
     )
+    db.executemany(
+        """
+        INSERT INTO meta_ads
+            (id, competitor_id, ad_archive_id, page_id, page_name, is_active, display_format,
+             body, headline, cta_text, landing_url, media_type, media_url, thumb_url,
+             publisher_platforms, start_date, end_date, days_running, winner_tier, first_seen_at, last_seen_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        meta_ad_rows,
+    )
+    db.executemany(
+        """
+        INSERT INTO ad_velocity_snapshots
+            (id, competitor_id, scanned_at, active_ad_count, new_ads_count, stopped_ads_count,
+             winner_count, gold_count, evergreen_count)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        ad_velocity_rows,
+    )
+
+    # Seed curated Swipe Boards with top winning creatives
+    default_boards = [
+        (
+            "board-evergreen",
+            "Evergreen Control Ads (90d+)",
+            "Long-running competitor control ads still spending after 90+ days — study hook & offer structure.",
+            now - timedelta(days=20),
+        ),
+        (
+            "board-ugc-hooks",
+            "Winning UGC Hooks (30d+)",
+            "High-performing 30–89 day UGC & founder-story video angles worth iterating with AI.",
+            now - timedelta(days=12),
+        ),
+        (
+            "board-promo-offers",
+            "Bundle & Archive Promo Angles",
+            "Carousel and static offer frames used during seasonal flash sales and bundle drops.",
+            now - timedelta(days=5),
+        ),
+    ]
+    db.executemany(
+        "INSERT INTO swipe_boards (id, name, description, created_at) VALUES (?, ?, ?, ?)",
+        default_boards,
+    )
+    board_ad_links: list[tuple[Any, ...]] = []
+    for brand in DEMO_BRANDS[:4]:
+        cid = brand["id"]
+        board_ad_links.append(("board-evergreen", f"ad-{cid}-01", "Strong 90d+ control hook — test founder-angle variation.", now - timedelta(days=6)))
+        board_ad_links.append(("board-ugc-hooks", f"ad-{cid}-05", "30d+ scaling winner; clean 3-reasons pacing.", now - timedelta(days=4)))
+        board_ad_links.append(("board-promo-offers", f"ad-{cid}-05", "Bundle value stack framing.", now - timedelta(days=2)))
+    # De-duplicate primary key (board_id, ad_id)
+    seen_pairs: set[tuple[str, str]] = set()
+    unique_links = []
+    for row in board_ad_links:
+        pair = (row[0], row[1])
+        if pair not in seen_pairs:
+            seen_pairs.add(pair)
+            unique_links.append(row)
+    db.executemany(
+        "INSERT INTO swipe_board_ads (board_id, ad_id, note, added_at) VALUES (?, ?, ?, ?)",
+        unique_links,
+    )
 
     # Default alert rules (placeholders ready once Slack/Resend env keys are set)
     default_rules = [
@@ -928,6 +1133,8 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
         "products": total_products,
         "events": total_events,
         "emails": total_emails,
+        "meta_ads": len(meta_ad_rows),
+        "boards": len(default_boards),
         "seeded": 1,
     }
 
