@@ -1,6 +1,6 @@
 # Open Store Spy — Agent Instructions
 
-This repository is **Open Store Spy** (a free, self-hosted Trendtrack alternative on port `8103`).
+This repository is **Open Store Spy** (a free self-hosted store & ad spy on port `8103`).
 
 ## Quick Start for Coding Agents (Claude Code / Cursor / Antigravity)
 1. **Read [`SKILL.md`](SKILL.md)** first for the complete REST API, `.env` keys, and operator workflows.

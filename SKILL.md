@@ -1,6 +1,6 @@
 ---
 name: open-store-spy
-description: Operate Open Store Spy (free self-hosted Trendtrack alternative) — boot the local dashboard, add and scan competitor Shopify stores, track price drops, tech stacks, page diffs, newsletters, and live Meta Ad Library creatives, curate swipe boards, export CSVs, and configure alerts via the local REST API.
+description: Operate Open Store Spy (free self-hosted store & ad spy) — boot the local dashboard, add and scan competitor Shopify stores, track price drops, tech stacks, page diffs, newsletters, and live Meta Ad Library creatives, curate swipe boards, export CSVs, and configure alerts via the local REST API.
 ---
 
 # Open Store Spy — Operator Skill

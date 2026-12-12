@@ -121,7 +121,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Competitor Watchlist</h1>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Free Trendtrack alternative — track DTC store catalogs, pricing shifts, tech swaps, page diffs, and live Meta ads in one place.
+            Free Store & Ad Spy — track DTC store catalogs, pricing shifts, tech swaps, page diffs, and live Meta ads in one place.
           </p>
         </div>
 

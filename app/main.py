@@ -51,7 +51,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="Open Store Spy — Free Trendtrack Alternative",
+        title="Open Store Spy — Free Store & Ad Spy",
         version=__version__,
         lifespan=lifespan,
     )
@@ -81,7 +81,7 @@ def create_app() -> FastAPI:
         if not index_file.exists():
             return JSONResponse(
                 {
-                    "app": "Open Store Spy — Free Trendtrack Alternative",
+                    "app": "Open Store Spy — Free Store & Ad Spy",
                     "status": "backend_ready",
                     "message": "Frontend not built yet. Run `cd web && npm install && npm run build` or `./start.sh`.",
                 }

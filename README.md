@@ -1,6 +1,6 @@
-# Open Store Spy — Free Self-Hosted Trendtrack Alternative
+# Open Store Spy — Free Self-Hosted Store & Ad Spy
 
-Stop paying **$100+/mo** for Trendtrack, Koala Inspector, PPSPY, or Foreplay just to track competitor Shopify stores, price drops, tech stack changes, offer page updates, and live Meta ads.
+Stop paying **$100+/mo** for store-spy and ad-spy SaaS tools just to track competitor Shopify stores, price drops, tech stack changes, offer page updates, and live Meta ads.
 
 **Open Store Spy** is a free, open-source, obsidian dark-mode store spy, change watcher, and live Meta Ad Library tracker built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac, Linux, or Docker host for **$0/mo** — no trial, no credit card, and instant 90-day demo data out of the box.
 
@@ -96,7 +96,7 @@ Open Store Spy boots in **Demo Mode** when no external keys or live stores are c
 - **Restricted `/products.json`:** Some Shopify Plus stores restrict `/products.json`; Open Store Spy falls back to `/sitemap_products_1.xml` or lets you route through `CRAWLEE_PROXY_URL`.
 - **Meta Ad Library live collection:** Requires installing the optional `meta-ads-collector` extra (`uv pip install -e ".[meta]"`) or setting `APIFY_API_TOKEN`, plus adding the brand's numeric Meta Page ID on the competitor card.
 - **Client-side tech detection:** Tech fingerprinting detects apps, scripts, headers, and pixels visible in storefront HTML/HTTP responses; purely server-side tools are not visible.
-- **Self-tracked watchlist only:** Commercial Trendtrack maintains a pre-crawled global revenue database; Open Store Spy tracks the competitors you add and estimates best-sellers from public catalog, rank, and restock signals.
+- **Self-tracked watchlist only:** Commercial store-spy SaaS maintains a pre-crawled global revenue database; Open Store Spy tracks the competitors you add and estimates best-sellers from public catalog, rank, and restock signals.
 
 ---
 

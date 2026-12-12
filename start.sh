@@ -58,7 +58,7 @@ fi
 
 echo ""
 echo "=========================================================="
-echo "  Open Store Spy — Free Trendtrack Alternative"
+echo "  Open Store Spy — Free Store & Ad Spy"
 echo "  Store Spy, Change Watcher & Live Meta Ads"
 echo "==> Open http://localhost:${PORT}"
 echo "=========================================================="

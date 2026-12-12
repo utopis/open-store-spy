@@ -209,7 +209,7 @@ export const App: React.FC = () => {
           </a>
 
           <p className="text-[10px] text-slate-400 dark:text-zinc-500 leading-relaxed">
-            Open Store Spy · Free Trendtrack alternative · $0/mo · MIT
+            Open Store Spy · Free Store & Ad Spy · $0/mo · MIT
           </p>
         </div>
       </aside>
