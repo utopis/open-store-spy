@@ -15,6 +15,7 @@ web/dist/
 
 # Local Data & Secrets
 data/*.duckdb*
+*.db
 .env
 .dlt/
 

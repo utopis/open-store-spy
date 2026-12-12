@@ -1,7 +1,7 @@
 services:
-  open-trendtrack:
+  open-store-spy:
     build: .
-    container_name: open-trendtrack
+    container_name: open-store-spy
     ports:
       - "${PORT:-8103}:8103"
     env_file:

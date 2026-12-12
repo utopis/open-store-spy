@@ -93,7 +93,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-zinc-100">
+    <div className="min-h-screen flex bg-slate-50 text-slate-900 dark:bg-transparent dark:text-zinc-100">
       {/* Mobile Sidebar Backdrop */}
       {mobileMenuOpen && (
         <div
@@ -105,35 +105,47 @@ export const App: React.FC = () => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-60 transform border-r border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 transition-transform lg:static lg:translate-x-0 flex flex-col justify-between ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 dark:border-white/[0.07] bg-white dark:bg-[#0a0b12]/80 dark:backdrop-blur-xl transition-transform lg:static lg:translate-x-0 flex flex-col justify-between ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div>
           {/* AI Commerce Brand Wordmark */}
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-obsidian-800 px-5 py-4">
-            <button onClick={() => navigate('watchlist')} className="text-left">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-white font-bold text-xs shadow-sm shadow-accent/40">
-                  AI
+          <div className="border-b border-slate-200 dark:border-white/[0.07] px-4 py-4">
+            <div className="flex items-center justify-between">
+              <button onClick={() => navigate('watchlist')} className="text-left min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-violet-500/25 ring-1 ring-white/15">
+                    AI
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-slate-900 dark:text-white leading-none">
+                      AI COMMERCE
+                    </span>
+                    <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mt-1 truncate">
+                      Open Store Spy
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="block text-xs font-bold tracking-wider uppercase text-slate-900 dark:text-white leading-none">
-                    AI Commerce
-                  </span>
-                  <span className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 mt-0.5">
-                    Open Store Spy
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="lg:hidden rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-obsidian-800"
-            >
-              <X className="h-4 w-4" />
-            </button>
+              </button>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="lg:hidden rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25">
+                $0/MO OPEN SOURCE
+              </span>
+              {mode === 'demo' && (
+                <span className="inline-flex items-center rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
+                  DEMO DATA
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Nav Links */}
@@ -144,10 +156,10 @@ export const App: React.FC = () => {
                 <button
                   key={key}
                   onClick={() => navigate(key)}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
                     active
-                      ? 'bg-accent/15 text-accent'
-                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-obsidian-850 hover:text-slate-900 dark:hover:text-zinc-100'
+                      ? 'bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm'
+                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-white/[0.04] hover:text-slate-900 dark:hover:text-zinc-100'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -159,7 +171,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Sidebar Footer: Mode + Theme Toggle + AI Commerce Community CTA */}
-        <div className="border-t border-slate-200 dark:border-obsidian-800 p-4 space-y-3">
+        <div className="border-t border-slate-200 dark:border-white/[0.07] p-4 space-y-3">
           <div className="flex items-center justify-between rounded-lg border border-slate-200 dark:border-obsidian-800 bg-slate-50 dark:bg-obsidian-950 px-3 py-2">
             <div className="flex items-center gap-2">
               <span
@@ -205,7 +217,7 @@ export const App: React.FC = () => {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Mobile Bar / Demo Data Banner */}
-        <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-obsidian-800 bg-white/90 dark:bg-obsidian-950/90 backdrop-blur px-4 lg:px-7 py-2.5 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#06070c]/80 backdrop-blur-xl px-4 lg:px-7 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
