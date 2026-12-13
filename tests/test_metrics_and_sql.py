@@ -77,14 +77,14 @@ def test_tech_fingerprinter_and_tech_diff():
 
 def test_page_snapshot_extractor_and_diff():
     html_v1 = """
-    <html><head><title>Aurelia</title></head><body>
+    <html><head><title>Northline</title></head><body>
       <div class="announcement-bar">FREE SHIPPING OVER $100</div>
       <h1>Everyday Gold Jewelry</h1>
       <p>Waterproof 18k vermeil staples.</p>
     </body></html>
     """
     html_v2 = """
-    <html><head><title>Aurelia</title></head><body>
+    <html><head><title>Northline</title></head><body>
       <div class="announcement-bar">FLASH SALE: 25% OFF SITEWIDE</div>
       <h1>Archive Sale Starts Now</h1>
       <p>Waterproof 18k vermeil staples.</p>
@@ -157,7 +157,7 @@ def test_sql_models_execute_and_produce_valid_marts(seeded_db):
     assert executed[-1].startswith("07_")
 
     comp_rows = seeded_db.fetch_all("SELECT * FROM stg_competitors")
-    assert len(comp_rows) == 6
+    assert len(comp_rows) == 15
     assert all(r["product_count"] > 0 and r["avg_price"] > 0 for r in comp_rows)
 
     bs_rows = seeded_db.fetch_all("SELECT * FROM mart_bestsellers ORDER BY bestseller_score DESC LIMIT 5")

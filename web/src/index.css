@@ -2,69 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Open Store Spy — Crisp Daylight Editorial (Light Mode Default)
+  Canvas: #f8f9fb | Cards: #ffffff | Borders: 1px solid #e4e7ec
+  Elevation: 0 1px 2px rgba(16, 24, 40, 0.05) | Ink: #111827 | Accent: #d97706
+*/
 @layer base {
-  html {
-    color-scheme: dark;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  html:not(.dark) {
-    color-scheme: light;
-  }
-
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
   body {
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
+    background-color: #f8f9fb;
+    color: #111827;
   }
-
   html.dark body {
-    background-color: #06070c;
-    background-image: radial-gradient(
-      ellipse 80% 40% at 50% -10%,
-      rgba(124, 92, 255, 0.12),
-      transparent
-    );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-color: #0d0f14;
+    color: #f3f4f6;
   }
-
-  .tabular-nums,
-  table td,
-  table th {
-    font-variant-numeric: tabular-nums;
-  }
+  .tabular-nums, table td, table th { font-variant-numeric: tabular-nums; }
+  ::selection { background: rgba(217, 119, 6, 0.18); color: #111827; }
 }
 
-/* AI Commerce Obsidian Pro — glassmorphic card polish */
-.dark .obsidian-card,
-.dark [class*="rounded-xl"][class*="border"],
-.dark [class*="rounded-2xl"][class*="border"] {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+/* Crisp architectural daylight card elevation and hairline borders */
+html:not(.dark) [class*="rounded-xl"][class*="border"],
+html:not(.dark) [class*="rounded-2xl"][class*="border"] {
+  border-color: #e4e7ec;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+html:not(.dark) .bg-slate-50 {
+  background-color: #f8f9fb;
 }
 
-/* Sleek Obsidian Pro scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(17, 24, 39, 0.16);
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
-
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 92, 255, 0.45);
+  background: rgba(217, 119, 6, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
 }

@@ -100,7 +100,7 @@ export const AdGalleryPage: React.FC<AdGalleryPageProps> = ({ onSelectStore }) =
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: 'Active Meta Ads', value: summary.active, sub: 'Across watched brands', Icon: Layers, tone: 'text-accent' },
-          { label: 'Winners (30d+)', value: summary.winners, sub: 'Proven scaling creatives', Icon: Flame, tone: 'text-indigo-400' },
+          { label: 'Winners (30d+)', value: summary.winners, sub: 'Proven scaling creatives', Icon: Flame, tone: 'text-stone-400' },
           { label: 'Gold (60–89d)', value: summary.gold, sub: 'Sustained ROAS winners', Icon: Sparkles, tone: 'text-amber-400' },
           { label: 'Evergreen (90d+)', value: summary.evergreen, sub: 'Control ads to model', Icon: Sparkles, tone: 'text-emerald-400' },
         ].map((kpi) => (

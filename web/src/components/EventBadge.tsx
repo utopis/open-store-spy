@@ -43,7 +43,7 @@ const EVENT_CONFIG: Record<
   },
   app_installed: {
     label: 'App Installed',
-    colorClass: 'bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30',
+    colorClass: 'bg-stone-500/15 text-stone-600 dark:text-stone-400 border-stone-500/30',
     Icon: Cpu,
   },
   app_removed: {
@@ -53,12 +53,12 @@ const EVENT_CONFIG: Record<
   },
   page_changed: {
     label: 'Page Diff',
-    colorClass: 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/30',
+    colorClass: 'bg-stone-500/15 text-stone-600 dark:text-stone-400 border-stone-500/30',
     Icon: FileDiff,
   },
   email_received: {
     label: 'Promo Email',
-    colorClass: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    colorClass: 'bg-stone-500/15 text-stone-600 dark:text-stone-400 border-stone-500/30',
     Icon: Mail,
   },
   ad_launched: {

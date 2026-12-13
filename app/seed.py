@@ -17,388 +17,11 @@ from urllib.parse import quote
 from app.collectors.meta_ads import classify_winner_tier
 from app.collectors.page_watcher import build_unified_diff, compute_content_hash
 from app.db import Database, get_db
+from app.demo_pack import load_pack_brands, load_pack_creatives
 from app.sql_runner import run_sql_models
 
-DEMO_BRANDS: list[dict[str, Any]] = [
-    {
-        "id": "comp-aurelia",
-        "domain": "aurelia-atelier.example",
-        "name": "Aurelia Atelier",
-        "category": "Demi-Fine Jewelry",
-        "dns_provider": "Cloudflare",
-        "ssl_issuer": "Google Trust Services",
-        "hosting": "Shopify Edge CDN",
-        "theme_name": "Prestige 9.2 (Custom)",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Attentive", "Email & SMS", "script:cdn.attn.tv"),
-            ("Okendo", "Reviews & UGC", "script:cdn-static.okendo.io"),
-            ("Gorgias", "Support & CX", "script:config.gorgias.chat"),
-            ("Triple Whale", "Attribution & Analytics", "html:TriplePixel"),
-            ("Elevar", "Attribution & Analytics", "script:getelevar.com"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("TikTok Pixel", "Ad Pixels", "script:analytics.tiktok.com"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Rebuy", "CRO & Upsell", "script:cdn.rebuyengine.com"),
-            ("Replo", "Page Builders", "html:replocdn.com"),
-            ("Shop Pay", "Payments & Loyalty", "html:shop-pay-installments"),
-        ],
-        "tech_events": [
-            (18, "app_installed", "Okendo", "Reviews & UGC", "Migrated reviews from Loox to Okendo for UGC attribute filtering."),
-            (18, "app_removed", "Loox", "Reviews & UGC", "Removed legacy Loox widget after Okendo cutover."),
-            (46, "app_installed", "Replo", "Page Builders", "Launched dedicated advertorial landing pages on Replo."),
-        ],
-        "products": [
-            ("18k Vermeil Herringbone Chain", "Necklaces", 128.0, 214, 1),
-            ("Solitaire Pavé Huggie Hoops", "Earrings", 88.0, 189, 2),
-            ("Sculpted Dome Signet Ring", "Rings", 96.0, 146, 3),
-            ("Freshwater Pearl Drop Studs", "Earrings", 78.0, 132, 4),
-            ("Tennis Bracelet — Lab Diamond", "Bracelets", 245.0, 118, 5),
-            ("Layered Paperclip Necklace Set", "Bundles", 198.0, 94, 6),
-            ("Croissant Twist Band", "Rings", 74.0, 88, 7),
-            ("Emerald Cut Pendant Necklace", "Necklaces", 142.0, 76, 8),
-            ("Cuff Stack Trio (Gold)", "Bracelets", 164.0, 69, 9),
-            ("Waterproof Figaro Anklet", "Anklets", 62.0, 54, 10),
-            ("Micro Pavé Ear Cuff", "Earrings", 58.0, 49, 11),
-            ("Engravable Medallion Charm", "Charms", 112.0, 41, 12),
-            ("Satin Velvet Travel Case", "Accessories", 48.0, 37, 13),
-            ("Minimalist Snake Chain", "Necklaces", 104.0, 33, 14),
-            ("Chunky Molten Hoops", "Earrings", 92.0, 28, 15),
-            ("Dainty Birthstone Stacking Ring", "Rings", 68.0, 22, 16),
-            ("Heirloom Locket Necklace", "Necklaces", 158.0, 19, 17),
-            ("Baguette Eternity Band", "Rings", 136.0, 15, 18),
-        ],
-        "promo_windows": [(58, 63, 20), (14, 19, 25)],
-        "hero_versions": [
-            (
-                85,
-                "FREE EXPRESS SHIPPING OVER $125 · LIFETIME TARNISH WARRANTY",
-                "Everyday 18k Gold Vermeil Built to Live In",
-                "Shop Bestsellers\nWaterproof, Sweatproof & Hypoallergenic\nOver 42,000 Five-Star Reviews\n30-Day Hassle-Free Exchanges",
-            ),
-            (
-                42,
-                "SPRING VAULT: BUY 2 PIECES, GET 20% OFF YOUR STACK",
-                "The Golden Hour Stack Collection Is Here",
-                "Build Your Custom 3-Piece Stack & Save 20%\nHand-Finished 18k Gold Vermeil over Recycled Sterling Silver\nComplimentary Velvet Travel Case on Orders $175+",
-            ),
-            (
-                9,
-                "VIP EARLY ACCESS: 25% OFF SITEWIDE · CODE: AURELIA25",
-                "Our Biggest Archive Event of the Year",
-                "25% Off Every Chain, Ring & Hoop — Limited Inventory\nFree Express 2-Day Shipping Over $100\nNew Launch: Sculpted Heirloom Capsules Now Live",
-            ),
-        ],
-    },
-    {
-        "id": "comp-velour",
-        "domain": "velour-botanicals.example",
-        "name": "Velour Botanicals",
-        "category": "Clean Skincare",
-        "dns_provider": "Cloudflare",
-        "ssl_issuer": "Let's Encrypt",
-        "hosting": "Shopify Edge CDN",
-        "theme_name": "Dawn 15 (Headless Sections)",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Postscript", "Email & SMS", "script:sdk.postscript.io"),
-            ("Yotpo", "Reviews & UGC", "script:staticw2.yotpo.com"),
-            ("Recharge", "Subscriptions", "script:static.rechargecdn.com"),
-            ("Gorgias", "Support & CX", "script:config.gorgias.chat"),
-            ("Northbeam", "Attribution & Analytics", "script:j.northbeam.io"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("TikTok Pixel", "Ad Pixels", "script:analytics.tiktok.com"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Intelligems", "CRO & Upsell", "script:cdn.intelligems.io"),
-            ("Rebuy", "CRO & Upsell", "script:cdn.rebuyengine.com"),
-            ("Shop Pay", "Payments & Loyalty", "html:shop-pay-installments"),
-        ],
-        "tech_events": [
-            (29, "app_installed", "Intelligems", "CRO & Upsell", "Added Intelligems price and shipping threshold split-testing."),
-            (61, "app_installed", "Northbeam", "Attribution & Analytics", "Installed Northbeam multi-touch attribution pixel."),
-        ],
-        "products": [
-            ("Barrier Cloud Ceramide Cream", "Moisturizers", 54.0, 412, 1),
-            ("Dew Drop Peptide Essence", "Serums", 62.0, 356, 2),
-            ("Rosehip Squalane Cleansing Balm", "Cleansers", 38.0, 284, 3),
-            ("Complete Glass Skin 3-Step Kit", "Bundles", 124.0, 241, 4),
-            ("Bakuchiol Night Renewal Oil", "Oils", 68.0, 198, 5),
-            ("Niacinamide 10% Pore Refining Drops", "Serums", 46.0, 174, 6),
-            ("Mineral Silk SPF 40 Fluid", "Sun Care", 42.0, 165, 7),
-            ("Plumping Lip Peptide Treatment", "Lip Care", 26.0, 152, 8),
-            ("Matcha Enzyme Polish Mask", "Masks", 48.0, 119, 9),
-            ("Soothing Oat Mist Toner", "Toners", 34.0, 96, 10),
-            ("Caffeine Depuff Eye Gel", "Eye Care", 44.0, 88, 11),
-            ("Hydra-Sleep Overnight Mask", "Masks", 56.0, 74, 12),
-            ("Refill Pod — Barrier Cloud Cream", "Refills", 44.0, 62, 13),
-            ("Sculpting Rose Quartz Gua Sha", "Tools", 32.0, 51, 14),
-            ("Travel Discovery Minis Set", "Bundles", 49.0, 45, 15),
-            ("Calm Barrier Body Serum", "Body", 52.0, 31, 16),
-        ],
-        "promo_windows": [(71, 75, 15), (21, 25, 20), (3, 7, 20)],
-        "hero_versions": [
-            (
-                84,
-                "SUBSCRIBE & SAVE 15% + FREE MINI CLEANSER ON ORDERS $65+",
-                "Clinically Proven Barrier Repair Without the Irritation",
-                "Dermatologist-Tested Botanical Formulas\n94% Saw Visibly Calmer Skin in 14 Days\n60-Day Empty Bottle Guarantee",
-            ),
-            (
-                24,
-                "GLOW EVENT: 20% OFF BUNDLES + FREE SHIPPING $50+ · CODE: VELOUR20",
-                "Your 3-Step Glass Skin Routine, Simplified",
-                "Save 20% on the Complete Glass Skin Kit\nNew: Refillable Barrier Cloud Pods Now 18% Less Plastic\nSubscribe & Unlock Free Gifts Every 3rd Box",
-            ),
-        ],
-    },
-    {
-        "id": "comp-solstice",
-        "domain": "solstice-gems.example",
-        "name": "Solstice Gems",
-        "category": "Waterproof Gold Jewelry",
-        "dns_provider": "Cloudflare",
-        "ssl_issuer": "Google Trust Services",
-        "hosting": "Shopify Edge CDN",
-        "theme_name": "Impulse 7.5",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Postscript", "Email & SMS", "script:sdk.postscript.io"),
-            ("Judge.me", "Reviews & UGC", "script:cdn.judge.me"),
-            ("Gorgias", "Support & CX", "script:config.gorgias.chat"),
-            ("Triple Whale", "Attribution & Analytics", "html:TriplePixel"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("TikTok Pixel", "Ad Pixels", "script:analytics.tiktok.com"),
-            ("Pinterest Tag", "Ad Pixels", "script:s.pinimg.com"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Rebuy", "CRO & Upsell", "script:cdn.rebuyengine.com"),
-            ("Afterpay", "Payments & Loyalty", "script:static.afterpay.com"),
-            ("Smile.io", "Payments & Loyalty", "script:js.smile.io"),
-        ],
-        "tech_events": [
-            (11, "app_installed", "Rebuy", "CRO & Upsell", "Added Rebuy Smart Cart with tiered free gift progress bar."),
-            (52, "app_installed", "Pinterest Tag", "Ad Pixels", "Expanded paid acquisition to Pinterest Shopping ads."),
-        ],
-        "products": [
-            ("Ocean-Proof Rope Chain", "Necklaces", 68.0, 318, 1),
-            ("Tarnish-Free Chunky Hoops", "Earrings", 52.0, 276, 2),
-            ("Sunburst Coin Pendant", "Necklaces", 74.0, 204, 3),
-            ("Everyday Stackable Band Set (3)", "Rings", 84.0, 178, 4),
-            ("Liquid Gold Snake Bracelet", "Bracelets", 58.0, 142, 5),
-            ("Poolside Pearl Anklet", "Anklets", 48.0, 115, 6),
-            ("Minimalist Box Chain", "Necklaces", 64.0, 102, 7),
-            ("Braided Dome Ring", "Rings", 54.0, 89, 8),
-            ("Celestial Star Stud Trio", "Earrings", 46.0, 77, 9),
-            ("Build-Your-Own 4-Piece Bundle", "Bundles", 185.0, 68, 10),
-            ("Wave Cuff Bracelet", "Bracelets", 62.0, 56, 11),
-            ("Double Hoop Ear Crawler", "Earrings", 49.0, 44, 12),
-            ("Zodiac Waterproof Medallion", "Necklaces", 72.0, 39, 13),
-            ("Gemstone Bezel Ring", "Rings", 66.0, 31, 14),
-            ("Magnetic Clasp Extender", "Accessories", 22.0, 27, 15),
-            ("Holiday Sparkle Tennis Choker", "Necklaces", 118.0, 21, 16),
-        ],
-        "promo_windows": [(45, 50, 25), (6, 11, 30)],
-        "hero_versions": [
-            (
-                80,
-                "BUY 2 GET 1 FREE ON ALL WATERPROOF GOLD · NO CODE NEEDED",
-                "Shower, Swim & Sweat in 18k PVD Gold",
-                "Zero Green Skin. Guaranteed For Life.\nFree Shipping Over $75\n100,000+ Happy Customers",
-            ),
-            (
-                10,
-                "FLASH SALE: 30% OFF BUNDLES + FREE PEARL ANKLET AT $120",
-                "The Waterproof Gold Edit — Built For Every Day",
-                "Limited-Time 30% Off Curated Bundles\nLifetime Color Warranty Included\nFast 2-Day US Dispatch",
-            ),
-        ],
-    },
-    {
-        "id": "comp-lumina",
-        "domain": "lumina-derma.example",
-        "name": "Lumina Derma",
-        "category": "Clinical Beauty",
-        "dns_provider": "Route53",
-        "ssl_issuer": "Amazon Trust Services",
-        "hosting": "Shopify Plus Edge",
-        "theme_name": "Lumina Custom OS 2.0",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Attentive", "Email & SMS", "script:cdn.attn.tv"),
-            ("Okendo", "Reviews & UGC", "script:cdn-static.okendo.io"),
-            ("Skio", "Subscriptions", "script:cdn.skio.com"),
-            ("Gorgias", "Support & CX", "script:config.gorgias.chat"),
-            ("Triple Whale", "Attribution & Analytics", "html:TriplePixel"),
-            ("Elevar", "Attribution & Analytics", "script:getelevar.com"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("TikTok Pixel", "Ad Pixels", "script:analytics.tiktok.com"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Microsoft Clarity", "CRO & Heatmaps", "script:clarity.ms/tag"),
-            ("Intelligems", "CRO & Upsell", "script:cdn.intelligems.io"),
-            ("Replo", "Page Builders", "html:replocdn.com"),
-            ("Klarna", "Payments & Loyalty", "script:x.klarnacdn.net"),
-        ],
-        "tech_events": [
-            (22, "app_installed", "Skio", "Subscriptions", "Migrated subscription portal to Skio passwordless login."),
-            (22, "app_removed", "Recharge", "Subscriptions", "Retired Recharge checkout widget."),
-            (37, "app_installed", "Microsoft Clarity", "CRO & Heatmaps", "Added Clarity session replay for PDP conversion audits."),
-        ],
-        "products": [
-            ("Retinaldehyde 0.1% Clinical Serum", "Treatments", 86.0, 510, 1),
-            ("Triple Lipid Peptide Cream", "Moisturizers", 78.0, 428, 2),
-            ("20% Vitamin C + Ferulic Brightener", "Serums", 74.0, 389, 3),
-            ("Complete AM/PM Clinical Regimen", "Bundles", 210.0, 312, 4),
-            ("Azelaic Acid 12% Redness Emulsion", "Treatments", 58.0, 265, 5),
-            ("Exosome Firming Eye Concentrate", "Eye Care", 82.0, 204, 6),
-            ("BHA + PHA Resurfacing Peel Pads", "Exfoliants", 52.0, 182, 7),
-            ("Invisible Peptide SPF 50 Serum", "Sun Care", 48.0, 169, 8),
-            ("Microneedle Dark Spot Patches", "Treatments", 38.0, 144, 9),
-            ("pH-Balanced Amino Gel Cleanser", "Cleansers", 36.0, 128, 10),
-            ("LED Red Light Therapy Wand", "Devices", 195.0, 114, 11),
-            ("Neck & Décolleté Firming Complex", "Treatments", 88.0, 92, 12),
-            ("Post-Procedure Recovery Balm", "Moisturizers", 64.0, 77, 13),
-            ("Clinical Starter Discovery Kit", "Bundles", 68.0, 64, 14),
-            ("Hyaluronic Multi-Weight Booster", "Serums", 62.0, 53, 15),
-            ("Silk Pillowcase (22 Momme)", "Accessories", 75.0, 41, 16),
-        ],
-        "promo_windows": [(52, 56, 15), (17, 21, 20)],
-        "hero_versions": [
-            (
-                82,
-                "DERMATOLOGIST-FORMULATED · FREE CLINICAL CONSULT WITH EVERY REGIMEN",
-                "Prescription-Grade Results. Zero Prescription Hassle.",
-                "Clinical Trial Proven in 28 Days\nSave 20% With Skio Auto-Replenish\nFSA / HSA Eligible on Select Kits",
-            ),
-            (
-                18,
-                "FRIENDS & FAMILY: 20% OFF + FREE MINI EYE CONCENTRATE ($38 VALUE)",
-                "Clinical Actives Engineered For Sensitive Skin",
-                "Use Code LUMINA20 at Checkout — Ends Sunday\nNew: Exosome Firming Eye Concentrate Back In Stock\nFree 2-Day Shipping on Orders $100+",
-            ),
-        ],
-    },
-    {
-        "id": "comp-maris",
-        "domain": "maris-pearl.example",
-        "name": "Maris & Pearl",
-        "category": "Coastal Fine Jewelry",
-        "dns_provider": "Cloudflare",
-        "ssl_issuer": "Google Trust Services",
-        "hosting": "Shopify Edge CDN",
-        "theme_name": "Symmetry 7.1",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Loox", "Reviews & UGC", "script:loox.io/widget"),
-            ("Zendesk", "Support & CX", "script:static.zdassets.com"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("Pinterest Tag", "Ad Pixels", "script:s.pinimg.com"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Shogun", "Page Builders", "script:lib.getshogun.com"),
-            ("Shop Pay", "Payments & Loyalty", "html:shop-pay-installments"),
-            ("LoyaltyLion", "Payments & Loyalty", "script:sdk.loyaltylion.net"),
-        ],
-        "tech_events": [
-            (33, "app_installed", "LoyaltyLion", "Payments & Loyalty", "Launched Pearl Club VIP tier & points redemption."),
-        ],
-        "products": [
-            ("Baroque Pearl Collar Necklace", "Necklaces", 188.0, 164, 1),
-            ("14k Solid Gold Mini Pearl Studs", "Earrings", 165.0, 148, 2),
-            ("Keshi Pearl Drop Huggies", "Earrings", 118.0, 129, 3),
-            ("Bridal Pearl Hair Pin Trio", "Hair", 82.0, 96, 4),
-            ("Coastal Shell Charm Bracelet", "Bracelets", 94.0, 84, 5),
-            ("Tahitian Pearl Solitaire Ring", "Rings", 220.0, 72, 6),
-            ("Silk Cord Floating Pearl Choker", "Necklaces", 98.0, 68, 7),
-            ("Mother of Pearl Signet Ring", "Rings", 132.0, 57, 8),
-            ("Pearl & Diamond Station Bracelet", "Bracelets", 265.0, 49, 9),
-            ("Fine Cable Chain Anklet", "Anklets", 78.0, 41, 10),
-            ("Bridal Suite 3-Piece Gift Set", "Bundles", 295.0, 36, 11),
-            ("Linen Jewelry Roll", "Accessories", 54.0, 29, 12),
-            ("Interchangeable Pearl Drops", "Charms", 64.0, 24, 13),
-            ("Sculpted Wave Ear Cuff", "Earrings", 72.0, 18, 14),
-        ],
-        "promo_windows": [(39, 43, 15)],
-        "hero_versions": [
-            (
-                78,
-                "COMPLIMENTARY GIFT WRAPPING & HANDWRITTEN NOTE ON EVERY ORDER",
-                "Ethically Sourced Freshwater Pearls, Crafted For Modern Heirlooms",
-                "Small-Batch Artisanal Jewelry\nFree Insured Shipping Over $150\n1-Year Craftsmanship Guarantee",
-            ),
-            (
-                35,
-                "NEW: JOIN PEARL CLUB & EARN $20 TOWARD YOUR NEXT ORDER",
-                "The Coastal Heirloom Collection — Back In Stock",
-                "Hand-Matched Baroque & Keshi Pearls\nComplimentary Luxury Gift Box Included\nShop Bridal & Everyday Signatures",
-            ),
-        ],
-    },
-    {
-        "id": "comp-kora",
-        "domain": "kora-glow.example",
-        "name": "Kora Glow",
-        "category": "Barrier Repair Skincare",
-        "dns_provider": "Cloudflare",
-        "ssl_issuer": "Let's Encrypt",
-        "hosting": "Shopify Edge CDN",
-        "theme_name": "Horizon Custom",
-        "tech": [
-            ("Shopify", "Ecommerce Platform", "header:x-shopid"),
-            ("Klaviyo", "Email & SMS", "script:static.klaviyo.com"),
-            ("Attentive", "Email & SMS", "script:cdn.attn.tv"),
-            ("Judge.me", "Reviews & UGC", "script:cdn.judge.me"),
-            ("Recharge", "Subscriptions", "script:static.rechargecdn.com"),
-            ("Gorgias", "Support & CX", "script:config.gorgias.chat"),
-            ("Triple Whale", "Attribution & Analytics", "html:TriplePixel"),
-            ("Meta Pixel", "Ad Pixels", "script:fbevents.js"),
-            ("TikTok Pixel", "Ad Pixels", "script:analytics.tiktok.com"),
-            ("Snap Pixel", "Ad Pixels", "script:sc-static.net"),
-            ("GA4", "Attribution & Analytics", "script:gtag/js?id=G-"),
-            ("Aftersell", "CRO & Upsell", "script:aftersell.app"),
-            ("GemPages", "Page Builders", "script:gempages.net"),
-            ("Shop Pay", "Payments & Loyalty", "html:shop-pay-installments"),
-        ],
-        "tech_events": [
-            (15, "app_installed", "Aftersell", "CRO & Upsell", "Added post-purchase one-click upsell funnels on Thank You page."),
-            (41, "app_installed", "Snap Pixel", "Ad Pixels", "Launched Snapchat conversion tracking for Gen-Z SKU drops."),
-        ],
-        "products": [
-            ("Milky Ceramide Glaze Toner", "Toners", 36.0, 392, 1),
-            ("Snail + Peptide Plump Serum", "Serums", 44.0, 338, 2),
-            ("Cloud Whip Barrier Moisturizer", "Moisturizers", 42.0, 294, 3),
-            ("Glazed Donut Trio Bundle", "Bundles", 98.0, 261, 4),
-            ("SPF 45 Dewy Priming Drops", "Sun Care", 38.0, 215, 5),
-            ("Berry Peptide Overnight Lip Mask", "Lip Care", 24.0, 198, 6),
-            ("Centella Calming Sheet Mask (5-Pack)", "Masks", 28.0, 164, 7),
-            ("Gentle Oat Milk Jelly Cleanser", "Cleansers", 30.0, 148, 8),
-            ("Pimple Hydrocolloid Stars (36ct)", "Treatments", 18.0, 134, 9),
-            ("Squalane Glow Body Oil", "Body", 46.0, 102, 10),
-            ("Cooling Cryo Facial Globes", "Tools", 34.0, 78, 11),
-            ("Mini Glaze Starter Pouch", "Bundles", 45.0, 66, 12),
-            ("Hydrating Setting Mist", "Toners", 29.0, 54, 13),
-            ("Niacinamide Glow Drops", "Serums", 40.0, 48, 14),
-            ("Barrier Repair Hand Balm", "Body", 22.0, 35, 15),
-        ],
-        "promo_windows": [(65, 69, 20), (26, 30, 15), (4, 8, 25)],
-        "hero_versions": [
-            (
-                86,
-                "FREE MINI LIP MASK ON ORDERS $55+ · TIKTOK VIRAL GLAZE TONER IN STOCK",
-                "Dewy, Resilient Skin in 3 Effortless Steps",
-                "Barrier-First Formulas for Reactive Skin\n4.9 Stars Across 18,000+ Verified Reviews\nSubscribe & Save 15% Always",
-            ),
-            (
-                7,
-                "GLOW DROP: 25% OFF SITEWIDE + FREE POUCH AT $75 · CODE: GLOW25",
-                "Get the Glazed Barrier Routine — 25% Off This Week",
-                "Our #1 Milky Ceramide Toner Is Back After 3 Sellouts\nBundle & Save Up to 35% During Glow Drop\nFree Shipping Over $45",
-            ),
-        ],
-    },
-]
+DEMO_BRANDS: list[dict[str, Any]] = load_pack_brands()
+PACK_CREATIVES = load_pack_creatives()
 
 EMAIL_TEMPLATES = [
     ("VIP Early Access: {pct}% off starts tonight", "VIP{pct}"),
@@ -921,22 +544,23 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
                     )
                     total_events += 1
 
-        # Seed Meta Ad Library creatives (12 ads per brand spanning New -> Evergreen)
-        tier_days = [118, 96, 74, 65, 48, 37, 32, 21, 14, 9, 4, 2]
+        # Seed Meta Ad Library creatives from the real-creative demo pack (thumbnails in web/public/creatives)
         brand_products = brand["products"]
-        for ad_idx, days_run in enumerate(tier_days):
-            angle_name, fmt, headline_tmpl, body_tmpl = ad_angles[ad_idx % len(ad_angles)]
+        pack_ads = sorted(PACK_CREATIVES.get(cid, []), key=lambda c: -c["metrics"]["days_running"])
+        for ad_idx, cr in enumerate(pack_ads):
+            days_run = int(cr["metrics"]["days_running"])
+            fmt = cr["media_type"]
             prod_title = brand_products[ad_idx % len(brand_products)][0]
             prod_handle = _slugify(prod_title)
-            is_active = ad_idx != 9  # 11 active, 1 recently stopped
+            is_active = ad_idx % 5 != 4
             start_dt = now - timedelta(days=days_run)
             end_dt = None if is_active else (now - timedelta(days=2))
             eff_days = days_run if is_active else max(1, days_run - 2)
             tier = classify_winner_tier(eff_days)
-            headline = headline_tmpl.format(prod=prod_title, cat=brand["category"])
-            body = body_tmpl.format(prod=prod_title, cat=brand["category"])
+            headline = cr["headline"]
+            body = cr["primary_text"] or cr["transcript"][:240]
             cta = ctas[(brand_idx + ad_idx) % len(ctas)]
-            thumb = _svg_creative_thumb(brand["name"], angle_name, fmt, accent, eff_days)
+            thumb = "/" + cr["thumbnail"]
             ad_id = f"ad-{cid}-{ad_idx + 1:02d}"
             archive_id = str(980000000000 + brand_idx * 1000 + ad_idx + 1)
             platforms = ["facebook", "instagram"] if ad_idx % 3 != 0 else ["facebook", "instagram", "audience_network"]
@@ -1097,11 +721,17 @@ def seed_demo_data(db: Database, reset: bool = False) -> dict[str, int]:
         default_boards,
     )
     board_ad_links: list[tuple[Any, ...]] = []
+    ads_by_comp: dict[str, list[str]] = {}
+    for row in meta_ad_rows:
+        ads_by_comp.setdefault(row[1], []).append(row[0])
     for brand in DEMO_BRANDS[:4]:
         cid = brand["id"]
-        board_ad_links.append(("board-evergreen", f"ad-{cid}-01", "Strong 90d+ control hook — test founder-angle variation.", now - timedelta(days=6)))
-        board_ad_links.append(("board-ugc-hooks", f"ad-{cid}-05", "30d+ scaling winner; clean 3-reasons pacing.", now - timedelta(days=4)))
-        board_ad_links.append(("board-promo-offers", f"ad-{cid}-05", "Bundle value stack framing.", now - timedelta(days=2)))
+        ids = ads_by_comp.get(cid, [])
+        if not ids:
+            continue
+        board_ad_links.append(("board-evergreen", ids[0], "Strong 90d+ control hook — test founder-angle variation.", now - timedelta(days=6)))
+        board_ad_links.append(("board-ugc-hooks", ids[min(2, len(ids) - 1)], "30d+ scaling winner; clean 3-reasons pacing.", now - timedelta(days=4)))
+        board_ad_links.append(("board-promo-offers", ids[min(3, len(ids) - 1)], "Bundle value stack framing.", now - timedelta(days=2)))
     # De-duplicate primary key (board_id, ad_id)
     seen_pairs: set[tuple[str, str]] = set()
     unique_links = []

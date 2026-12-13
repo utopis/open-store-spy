@@ -101,7 +101,7 @@ export const TechLeaderboardPage: React.FC = () => {
                     color: '#f4f4f5',
                   }}
                 />
-                <Bar dataKey="adoption_pct" name="Adoption %" fill="#7c5cff" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="adoption_pct" name="Adoption %" fill="#111113" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

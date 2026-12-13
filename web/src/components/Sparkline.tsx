@@ -26,7 +26,7 @@ export const Sparkline: React.FC<SparklineProps> = ({ data, width = 104, height 
 
   const first = values[0];
   const last = values[values.length - 1];
-  const strokeColor = last < first ? '#10b981' : last > first ? '#f59e0b' : '#7c5cff';
+  const strokeColor = last < first ? '#10b981' : last > first ? '#f59e0b' : '#111113';
 
   return (
     <div className="inline-flex items-center gap-1.5" title={`90d range: $${min.toFixed(0)} – $${max.toFixed(0)}`}>

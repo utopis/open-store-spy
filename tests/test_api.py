@@ -9,7 +9,7 @@ def test_health_endpoint(client):
     body = resp.json()
     assert body["status"] == "ok"
     assert body["mode"] == "demo"
-    assert body["competitors_count"] == 6
+    assert body["competitors_count"] == 15
     assert body["products_count"] >= 80
     assert body["events_count"] >= 50
 
@@ -19,7 +19,7 @@ def test_dashboard_overview_and_watchlist(client):
     assert ov.status_code == 200
     data = ov.json()
     assert data["mode"] == "demo"
-    assert data["kpis"]["tracked_stores"] == 6
+    assert data["kpis"]["tracked_stores"] == 15
     assert data["kpis"]["total_events"] > 0
     assert len(data["velocity"]) > 0
     assert len(data["recent_events"]) > 0
@@ -27,7 +27,7 @@ def test_dashboard_overview_and_watchlist(client):
     wl = client.get("/api/competitors")
     assert wl.status_code == 200
     wl_data = wl.json()
-    assert wl_data["total"] == 6
+    assert wl_data["total"] == 15
     first = wl_data["items"][0]
     assert first["domain"].endswith(".example")
     assert len(first["tech_stack"]) > 0
@@ -35,30 +35,30 @@ def test_dashboard_overview_and_watchlist(client):
 
 
 def test_store_detail_products_timeline_diffs_emails(client):
-    detail = client.get("/api/competitors/comp-aurelia")
+    detail = client.get("/api/competitors/comp-northline")
     assert detail.status_code == 200
     d_body = detail.json()
-    assert d_body["competitor"]["name"] == "Aurelia Atelier"
+    assert d_body["competitor"]["name"] == "Northline Athletics"
     assert len(d_body["tech_stack"]) >= 8
 
-    prods = client.get("/api/competitors/comp-aurelia/products?sort_by=bestseller_score&sort_dir=desc")
+    prods = client.get("/api/competitors/comp-northline/products?sort_by=bestseller_score&sort_dir=desc")
     assert prods.status_code == 200
     p_items = prods.json()["items"]
-    assert len(p_items) >= 15
+    assert len(p_items) >= 9
     assert len(p_items[0]["price_history"]) >= 10
     assert p_items[0]["bestseller_score"] >= p_items[-1]["bestseller_score"]
 
-    tl = client.get("/api/competitors/comp-aurelia/timeline?days=90")
+    tl = client.get("/api/competitors/comp-northline/timeline?days=90")
     assert tl.status_code == 200
     assert tl.json()["total"] > 0
 
-    pages = client.get("/api/competitors/comp-aurelia/pages")
+    pages = client.get("/api/competitors/comp-northline/pages")
     assert pages.status_code == 200
     cmps = pages.json()["comparisons"]
     assert len(cmps) >= 1
     assert len(cmps[0]["side_by_side"]) > 0
 
-    emails = client.get("/api/competitors/comp-aurelia/emails")
+    emails = client.get("/api/competitors/comp-northline/emails")
     assert emails.status_code == 200
     assert len(emails.json()["emails"]) > 0
 
@@ -84,7 +84,7 @@ def test_global_events_and_analytics_endpoints(client):
 def test_csv_exports_return_valid_csv(client):
     endpoints = [
         "/api/competitors/export.csv",
-        "/api/competitors/comp-aurelia/products/export.csv",
+        "/api/competitors/comp-northline/products/export.csv",
         "/api/events/export.csv",
         "/api/analytics/price-promo/export.csv",
         "/api/analytics/tech-leaderboard/export.csv",
@@ -134,7 +134,7 @@ def test_alerts_crud_and_inbound_webhook(client):
     hook = client.post(
         "/webhooks/change",
         json={
-            "watch_url": "https://aurelia-atelier.example/pages/vip-offer",
+            "watch_url": "https://northlineathletics.example/pages/vip-offer",
             "watch_title": "VIP Offer Page",
             "current_snapshot": "FLASH SALE: 30% OFF ALL CHAINS TODAY ONLY",
             "diff": "+ FLASH SALE: 30% OFF ALL CHAINS TODAY ONLY",
@@ -159,7 +159,7 @@ def test_invalid_competitor_urls_return_400_not_500(client):
         resp = client.post("/api/competitors", json={"url": bad})
         assert resp.status_code in (400, 422), f"Expected 4xx for '{bad}', got {resp.status_code}"
 
-    dup = client.post("/api/competitors", json={"url": "aurelia-atelier.example"})
+    dup = client.post("/api/competitors", json={"url": "northlineathletics.example"})
     assert dup.status_code == 409
 
 
@@ -219,22 +219,22 @@ def test_settings_validation_rejects_invalid_values(client):
 
 
 def test_price_promo_and_csv_respect_filters(client):
-    res = client.get("/api/analytics/price-promo?days=14&competitor_id=comp-aurelia")
+    res = client.get("/api/analytics/price-promo?days=14&competitor_id=comp-northline")
     assert res.status_code == 200
     body = res.json()
     assert len(body["global_daily"]) <= 16
-    assert all(ev["competitor_id"] == "comp-aurelia" for ev in body["promo_events"])
+    assert all(ev["competitor_id"] == "comp-northline" for ev in body["promo_events"])
 
-    csv_res = client.get("/api/analytics/price-promo/export.csv?days=14&competitor_id=comp-aurelia")
+    csv_res = client.get("/api/analytics/price-promo/export.csv?days=14&competitor_id=comp-northline")
     assert csv_res.status_code == 200
     assert "open-store-spy-price-promo-trends.csv" in csv_res.headers.get("content-disposition", "")
     lines = csv_res.text.strip().splitlines()
     assert 2 <= len(lines) <= 17
-    assert all("Aurelia Atelier" in line for line in lines[1:])
+    assert all("Northline Athletics" in line for line in lines[1:])
 
 
 def test_events_csv_respects_severity_and_search(client):
-    res = client.get("/api/events/export.csv?severity=high&search=Aurelia")
+    res = client.get("/api/events/export.csv?severity=high&search=Northline")
     assert res.status_code == 200
     assert "open-store-spy-change-feed.csv" in res.headers.get("content-disposition", "")
     lines = res.text.strip().splitlines()
@@ -277,15 +277,15 @@ def test_poll_mailpit_unconfigured_status(client):
 
 def test_meta_ads_velocity_and_swipe_boards(client):
     # Competitor ads + velocity
-    ads_res = client.get("/api/competitors/comp-aurelia/ads")
+    ads_res = client.get("/api/competitors/comp-northline/ads")
     assert ads_res.status_code == 200
     ads_body = ads_res.json()
-    assert ads_body["total"] >= 10
-    assert ads_body["summary"]["active"] >= 10
-    assert ads_body["summary"]["winners"] >= 3
+    assert ads_body["total"] >= 5
+    assert ads_body["summary"]["active"] >= 4
+    assert ads_body["summary"]["winners"] >= 1
     first_ad_id = ads_body["items"][0]["id"]
 
-    vel_res = client.get("/api/competitors/comp-aurelia/ad-velocity?days=30")
+    vel_res = client.get("/api/competitors/comp-northline/ad-velocity?days=30")
     assert vel_res.status_code == 200
     assert len(vel_res.json()["items"]) >= 25
 
@@ -319,6 +319,6 @@ def test_meta_ads_velocity_and_swipe_boards(client):
     assert deleted.status_code == 200
 
     # Update competitor Meta Page ID
-    patched = client.patch("/api/competitors/comp-aurelia", json={"meta_page_id": "1234567890", "meta_country": "US"})
+    patched = client.patch("/api/competitors/comp-northline", json={"meta_page_id": "1234567890", "meta_country": "US"})
     assert patched.status_code == 200
     assert patched.json()["item"]["meta_page_id"] == "1234567890"

@@ -1,0 +1,2021 @@
+[
+ {
+  "id": "comp-northline",
+  "slug": "northline",
+  "name": "Northline Athletics",
+  "domain": "northlineathletics.example",
+  "category": "Men's Performance Apparel",
+  "vertical": "apparel",
+  "aov": 96,
+  "monthly_revenue": 2411559,
+  "monthly_visits": 1109051,
+  "conversion_rate": 2.05,
+  "est_monthly_ad_spend": 777922,
+  "blended_mer": 3.1,
+  "returning_customer_rate": 38.8,
+  "revenue_trend_12m": [
+   1534658,
+   1676982,
+   1694038,
+   1773649,
+   1901827,
+   1800169,
+   1957731,
+   2067950,
+   2234606,
+   2242590,
+   2432137,
+   2342265
+  ],
+  "creative_ids": [
+   "cr-001",
+   "cr-002",
+   "cr-003",
+   "cr-004",
+   "cr-005"
+  ],
+  "monthly_orders": 25120,
+  "products": [
+   {
+    "title": "Performance Quarter-Zip",
+    "category": "Tops",
+    "price": 88.0,
+    "units": 260
+   },
+   {
+    "title": "Everyday Crew Tee",
+    "category": "Tops",
+    "price": 44.0,
+    "units": 310
+   },
+   {
+    "title": "Stretch Chino Short",
+    "category": "Bottoms",
+    "price": 68.0,
+    "units": 190
+   },
+   {
+    "title": "Merino Henley",
+    "category": "Tops",
+    "price": 98.0,
+    "units": 150
+   },
+   {
+    "title": "Lightweight Jogger",
+    "category": "Bottoms",
+    "price": 84.0,
+    "units": 142
+   },
+   {
+    "title": "Training Tank",
+    "category": "Tops",
+    "price": 36.0,
+    "units": 120
+   },
+   {
+    "title": "Zip Hoodie",
+    "category": "Outerwear",
+    "price": 118.0,
+    "units": 96
+   },
+   {
+    "title": "Seamless Sports Bra",
+    "category": "Tops",
+    "price": 52.0,
+    "units": 88
+   },
+   {
+    "title": "Performance Sock 3-Pack",
+    "category": "Accessories",
+    "price": 30.0,
+    "units": 76
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Postscript",
+    "category": "Email & SMS",
+    "evidence": "script:sdk.postscript.io"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   }
+  ],
+  "active_ads": 35
+ },
+ {
+  "id": "comp-alder-rowe",
+  "slug": "alder-rowe",
+  "name": "Alder & Rowe",
+  "domain": "alderandrowe.example",
+  "category": "Men's Essentials",
+  "vertical": "apparel",
+  "aov": 78,
+  "monthly_revenue": 1352860,
+  "monthly_visits": 559576,
+  "conversion_rate": 2.17,
+  "est_monthly_ad_spend": 375794,
+  "blended_mer": 3.6,
+  "returning_customer_rate": 24.5,
+  "revenue_trend_12m": [
+   817334,
+   886733,
+   932606,
+   1004056,
+   1054156,
+   1147485,
+   1073564,
+   1163606,
+   1184053,
+   1239148,
+   1259085,
+   1267160
+  ],
+  "creative_ids": [
+   "cr-006",
+   "cr-007",
+   "cr-008"
+  ],
+  "monthly_orders": 17344,
+  "products": [
+   {
+    "title": "Performance Quarter-Zip",
+    "category": "Tops",
+    "price": 88.0,
+    "units": 260
+   },
+   {
+    "title": "Everyday Crew Tee",
+    "category": "Tops",
+    "price": 44.0,
+    "units": 310
+   },
+   {
+    "title": "Stretch Chino Short",
+    "category": "Bottoms",
+    "price": 68.0,
+    "units": 190
+   },
+   {
+    "title": "Merino Henley",
+    "category": "Tops",
+    "price": 98.0,
+    "units": 150
+   },
+   {
+    "title": "Lightweight Jogger",
+    "category": "Bottoms",
+    "price": 84.0,
+    "units": 142
+   },
+   {
+    "title": "Training Tank",
+    "category": "Tops",
+    "price": 36.0,
+    "units": 120
+   },
+   {
+    "title": "Zip Hoodie",
+    "category": "Outerwear",
+    "price": 118.0,
+    "units": 96
+   },
+   {
+    "title": "Seamless Sports Bra",
+    "category": "Tops",
+    "price": 52.0,
+    "units": 88
+   },
+   {
+    "title": "Performance Sock 3-Pack",
+    "category": "Accessories",
+    "price": 30.0,
+    "units": 76
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   },
+   {
+    "name": "Okendo",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn-static.okendo.io"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   }
+  ],
+  "active_ads": 18
+ },
+ {
+  "id": "comp-selva",
+  "slug": "selva",
+  "name": "Selva Active",
+  "domain": "selvaactive.example",
+  "category": "Athleisure",
+  "vertical": "apparel",
+  "aov": 84,
+  "monthly_revenue": 1918458,
+  "monthly_visits": 896081,
+  "conversion_rate": 3.1,
+  "est_monthly_ad_spend": 710540,
+  "blended_mer": 2.7,
+  "returning_customer_rate": 40.6,
+  "revenue_trend_12m": [
+   1166716,
+   1195437,
+   1290083,
+   1333451,
+   1411948,
+   1607609,
+   1582685,
+   1629181,
+   1648152,
+   1776363,
+   1936212,
+   2048724
+  ],
+  "creative_ids": [
+   "cr-009",
+   "cr-010",
+   "cr-011"
+  ],
+  "monthly_orders": 22838,
+  "products": [
+   {
+    "title": "Performance Quarter-Zip",
+    "category": "Tops",
+    "price": 88.0,
+    "units": 260
+   },
+   {
+    "title": "Everyday Crew Tee",
+    "category": "Tops",
+    "price": 44.0,
+    "units": 310
+   },
+   {
+    "title": "Stretch Chino Short",
+    "category": "Bottoms",
+    "price": 68.0,
+    "units": 190
+   },
+   {
+    "title": "Merino Henley",
+    "category": "Tops",
+    "price": 98.0,
+    "units": 150
+   },
+   {
+    "title": "Lightweight Jogger",
+    "category": "Bottoms",
+    "price": 84.0,
+    "units": 142
+   },
+   {
+    "title": "Training Tank",
+    "category": "Tops",
+    "price": 36.0,
+    "units": 120
+   },
+   {
+    "title": "Zip Hoodie",
+    "category": "Outerwear",
+    "price": 118.0,
+    "units": 96
+   },
+   {
+    "title": "Seamless Sports Bra",
+    "category": "Tops",
+    "price": 52.0,
+    "units": 88
+   },
+   {
+    "title": "Performance Sock 3-Pack",
+    "category": "Accessories",
+    "price": 30.0,
+    "units": 76
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   },
+   {
+    "name": "Recharge",
+    "category": "Subscriptions",
+    "evidence": "script:static.rechargecdn.com"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   }
+  ],
+  "active_ads": 15
+ },
+ {
+  "id": "comp-lumen",
+  "slug": "lumen",
+  "name": "Lumen & Co.",
+  "domain": "lumenandco.example",
+  "category": "Skincare",
+  "vertical": "skincare",
+  "aov": 64,
+  "monthly_revenue": 2981623,
+  "monthly_visits": 1757742,
+  "conversion_rate": 2.85,
+  "est_monthly_ad_spend": 876947,
+  "blended_mer": 3.4,
+  "returning_customer_rate": 39.2,
+  "revenue_trend_12m": [
+   1728242,
+   1853550,
+   2085678,
+   2089908,
+   2266219,
+   2392907,
+   2492065,
+   2546768,
+   2815366,
+   2587115,
+   3065916,
+   2876784
+  ],
+  "creative_ids": [
+   "cr-012",
+   "cr-013",
+   "cr-014",
+   "cr-015"
+  ],
+  "monthly_orders": 46587,
+  "products": [
+   {
+    "title": "Daily Barrier Cream",
+    "category": "Moisturizers",
+    "price": 42.0,
+    "units": 320
+   },
+   {
+    "title": "Vitamin C Serum",
+    "category": "Serums",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Mineral SPF 40",
+    "category": "Sun Care",
+    "price": 36.0,
+    "units": 210
+   },
+   {
+    "title": "Gentle Gel Cleanser",
+    "category": "Cleansers",
+    "price": 28.0,
+    "units": 190
+   },
+   {
+    "title": "Peptide Eye Cream",
+    "category": "Eye Care",
+    "price": 54.0,
+    "units": 150
+   },
+   {
+    "title": "Exfoliating Night Mask",
+    "category": "Masks",
+    "price": 48.0,
+    "units": 120
+   },
+   {
+    "title": "Hydrating Mist",
+    "category": "Mists",
+    "price": 24.0,
+    "units": 110
+   },
+   {
+    "title": "Renewal Retinal Serum",
+    "category": "Serums",
+    "price": 64.0,
+    "units": 96
+   },
+   {
+    "title": "Starter Routine Set",
+    "category": "Bundles",
+    "price": 118.0,
+    "units": 88
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Afterpay",
+    "category": "Payments & Loyalty",
+    "evidence": "script:js.afterpay.com"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "Recharge",
+    "category": "Subscriptions",
+    "evidence": "script:static.rechargecdn.com"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   }
+  ],
+  "active_ads": 32
+ },
+ {
+  "id": "comp-veridian",
+  "slug": "veridian",
+  "name": "Veridian Lab",
+  "domain": "veridianlab.example",
+  "category": "Skincare Devices",
+  "vertical": "skincare",
+  "aov": 142,
+  "monthly_revenue": 1687579,
+  "monthly_visits": 594761,
+  "conversion_rate": 2.62,
+  "est_monthly_ad_spend": 581923,
+  "blended_mer": 2.9,
+  "returning_customer_rate": 38.4,
+  "revenue_trend_12m": [
+   1074604,
+   1132528,
+   1134576,
+   1264031,
+   1329818,
+   1354886,
+   1393445,
+   1538406,
+   1432399,
+   1466240,
+   1572268,
+   1733433
+  ],
+  "creative_ids": [
+   "cr-016",
+   "cr-017",
+   "cr-018",
+   "cr-019"
+  ],
+  "monthly_orders": 11884,
+  "products": [
+   {
+    "title": "Daily Barrier Cream",
+    "category": "Moisturizers",
+    "price": 42.0,
+    "units": 320
+   },
+   {
+    "title": "Vitamin C Serum",
+    "category": "Serums",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Mineral SPF 40",
+    "category": "Sun Care",
+    "price": 36.0,
+    "units": 210
+   },
+   {
+    "title": "Gentle Gel Cleanser",
+    "category": "Cleansers",
+    "price": 28.0,
+    "units": 190
+   },
+   {
+    "title": "Peptide Eye Cream",
+    "category": "Eye Care",
+    "price": 54.0,
+    "units": 150
+   },
+   {
+    "title": "Exfoliating Night Mask",
+    "category": "Masks",
+    "price": 48.0,
+    "units": 120
+   },
+   {
+    "title": "Hydrating Mist",
+    "category": "Mists",
+    "price": 24.0,
+    "units": 110
+   },
+   {
+    "title": "Renewal Retinal Serum",
+    "category": "Serums",
+    "price": 64.0,
+    "units": 96
+   },
+   {
+    "title": "Starter Routine Set",
+    "category": "Bundles",
+    "price": 118.0,
+    "units": 88
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   },
+   {
+    "name": "Afterpay",
+    "category": "Payments & Loyalty",
+    "evidence": "script:js.afterpay.com"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   }
+  ],
+  "active_ads": 32
+ },
+ {
+  "id": "comp-kinsley",
+  "slug": "kinsley",
+  "name": "Kinsley Beauty",
+  "domain": "kinsleybeauty.example",
+  "category": "Makeup",
+  "vertical": "beauty",
+  "aov": 48,
+  "monthly_revenue": 2916332,
+  "monthly_visits": 2088929,
+  "conversion_rate": 3.14,
+  "est_monthly_ad_spend": 767455,
+  "blended_mer": 3.8,
+  "returning_customer_rate": 30.2,
+  "revenue_trend_12m": [
+   1749611,
+   1824037,
+   1949292,
+   2003306,
+   2266081,
+   2415003,
+   2356526,
+   2359689,
+   2761112,
+   2590585,
+   2847041,
+   2826496
+  ],
+  "creative_ids": [
+   "cr-020",
+   "cr-021",
+   "cr-022",
+   "cr-023"
+  ],
+  "monthly_orders": 60756,
+  "products": [
+   {
+    "title": "Soft Focus Skin Tint",
+    "category": "Face",
+    "price": 34.0,
+    "units": 300
+   },
+   {
+    "title": "Lip Gloss Duo",
+    "category": "Lips",
+    "price": 26.0,
+    "units": 280
+   },
+   {
+    "title": "Cream Blush Stick",
+    "category": "Face",
+    "price": 28.0,
+    "units": 240
+   },
+   {
+    "title": "Gel Nail Kit",
+    "category": "Nails",
+    "price": 38.0,
+    "units": 180
+   },
+   {
+    "title": "Volume Mascara",
+    "category": "Eyes",
+    "price": 24.0,
+    "units": 170
+   },
+   {
+    "title": "Brow Sculpt Gel",
+    "category": "Eyes",
+    "price": 22.0,
+    "units": 130
+   },
+   {
+    "title": "Setting Powder",
+    "category": "Face",
+    "price": 32.0,
+    "units": 120
+   },
+   {
+    "title": "Glow Highlighter",
+    "category": "Face",
+    "price": 30.0,
+    "units": 110
+   },
+   {
+    "title": "The Complete Kit",
+    "category": "Bundles",
+    "price": 96.0,
+    "units": 92
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   }
+  ],
+  "active_ads": 32
+ },
+ {
+  "id": "comp-soleil",
+  "slug": "soleil",
+  "name": "Soleil Cosmetics",
+  "domain": "soleilcosmetics.example",
+  "category": "Makeup & Nails",
+  "vertical": "beauty",
+  "aov": 42,
+  "monthly_revenue": 1255551,
+  "monthly_visits": 1265977,
+  "conversion_rate": 2.24,
+  "est_monthly_ad_spend": 380470,
+  "blended_mer": 3.3,
+  "returning_customer_rate": 25.6,
+  "revenue_trend_12m": [
+   754135,
+   818567,
+   888277,
+   959139,
+   967725,
+   1014106,
+   1086144,
+   1126541,
+   1167481,
+   1207773,
+   1149954,
+   1248972
+  ],
+  "creative_ids": [
+   "cr-024",
+   "cr-025",
+   "cr-026",
+   "cr-027"
+  ],
+  "monthly_orders": 29894,
+  "products": [
+   {
+    "title": "Soft Focus Skin Tint",
+    "category": "Face",
+    "price": 34.0,
+    "units": 300
+   },
+   {
+    "title": "Lip Gloss Duo",
+    "category": "Lips",
+    "price": 26.0,
+    "units": 280
+   },
+   {
+    "title": "Cream Blush Stick",
+    "category": "Face",
+    "price": 28.0,
+    "units": 240
+   },
+   {
+    "title": "Gel Nail Kit",
+    "category": "Nails",
+    "price": 38.0,
+    "units": 180
+   },
+   {
+    "title": "Volume Mascara",
+    "category": "Eyes",
+    "price": 24.0,
+    "units": 170
+   },
+   {
+    "title": "Brow Sculpt Gel",
+    "category": "Eyes",
+    "price": 22.0,
+    "units": 130
+   },
+   {
+    "title": "Setting Powder",
+    "category": "Face",
+    "price": 32.0,
+    "units": 120
+   },
+   {
+    "title": "Glow Highlighter",
+    "category": "Face",
+    "price": 30.0,
+    "units": 110
+   },
+   {
+    "title": "The Complete Kit",
+    "category": "Bundles",
+    "price": 96.0,
+    "units": 92
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "Postscript",
+    "category": "Email & SMS",
+    "evidence": "script:sdk.postscript.io"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   }
+  ],
+  "active_ads": 20
+ },
+ {
+  "id": "comp-vitalis",
+  "slug": "vitalis",
+  "name": "Vitalis Labs",
+  "domain": "vitalislabs.example",
+  "category": "Wellness & Supplements",
+  "vertical": "wellness",
+  "aov": 71,
+  "monthly_revenue": 2333081,
+  "monthly_visits": 1152671,
+  "conversion_rate": 2.04,
+  "est_monthly_ad_spend": 897338,
+  "blended_mer": 2.6,
+  "returning_customer_rate": 24.9,
+  "revenue_trend_12m": [
+   1481980,
+   1428856,
+   1663666,
+   1628653,
+   1796578,
+   1851828,
+   1883173,
+   1999618,
+   2225818,
+   2079510,
+   2302835,
+   2400860
+  ],
+  "creative_ids": [
+   "cr-028",
+   "cr-029",
+   "cr-030",
+   "cr-031",
+   "cr-032"
+  ],
+  "monthly_orders": 32860,
+  "products": [
+   {
+    "title": "Daily Greens Powder",
+    "category": "Supplements",
+    "price": 54.0,
+    "units": 340
+   },
+   {
+    "title": "Magnesium Night Blend",
+    "category": "Supplements",
+    "price": 38.0,
+    "units": 300
+   },
+   {
+    "title": "Electrolyte Sticks 30ct",
+    "category": "Hydration",
+    "price": 32.0,
+    "units": 260
+   },
+   {
+    "title": "Protein Oats",
+    "category": "Food",
+    "price": 42.0,
+    "units": 180
+   },
+   {
+    "title": "Collagen Peptides",
+    "category": "Supplements",
+    "price": 46.0,
+    "units": 170
+   },
+   {
+    "title": "Sleep Gummies",
+    "category": "Supplements",
+    "price": 30.0,
+    "units": 150
+   },
+   {
+    "title": "Recovery Wearable Band",
+    "category": "Devices",
+    "price": 129.0,
+    "units": 96
+   },
+   {
+    "title": "Smart Scale",
+    "category": "Devices",
+    "price": 89.0,
+    "units": 80
+   },
+   {
+    "title": "Starter Stack",
+    "category": "Bundles",
+    "price": 110.0,
+    "units": 70
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Recharge",
+    "category": "Subscriptions",
+    "evidence": "script:static.rechargecdn.com"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   }
+  ],
+  "active_ads": 35
+ },
+ {
+  "id": "comp-aurelle",
+  "slug": "aurelle",
+  "name": "Aurelle Jewelry",
+  "domain": "aurellejewelry.example",
+  "category": "Demi-Fine Jewelry",
+  "vertical": "jewelry",
+  "aov": 118,
+  "monthly_revenue": 1650090,
+  "monthly_visits": 567873,
+  "conversion_rate": 2.18,
+  "est_monthly_ad_spend": 515653,
+  "blended_mer": 3.2,
+  "returning_customer_rate": 29.6,
+  "revenue_trend_12m": [
+   1004452,
+   1129483,
+   1196979,
+   1178762,
+   1297394,
+   1379302,
+   1437604,
+   1503321,
+   1529955,
+   1641657,
+   1639531,
+   1754649
+  ],
+  "creative_ids": [
+   "cr-033",
+   "cr-034",
+   "cr-035",
+   "cr-036"
+  ],
+  "monthly_orders": 13983,
+  "products": [
+   {
+    "title": "18k Gold Vermeil Chain",
+    "category": "Necklaces",
+    "price": 96.0,
+    "units": 280
+   },
+   {
+    "title": "Dainty Cross Pendant",
+    "category": "Necklaces",
+    "price": 74.0,
+    "units": 230
+   },
+   {
+    "title": "Everyday Huggie Hoops",
+    "category": "Earrings",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Stackable Bracelet Set",
+    "category": "Bracelets",
+    "price": 112.0,
+    "units": 190
+   },
+   {
+    "title": "Signet Ring",
+    "category": "Rings",
+    "price": 68.0,
+    "units": 170
+   },
+   {
+    "title": "Monogram Disc Necklace",
+    "category": "Necklaces",
+    "price": 88.0,
+    "units": 150
+   },
+   {
+    "title": "Pearl Drop Studs",
+    "category": "Earrings",
+    "price": 64.0,
+    "units": 140
+   },
+   {
+    "title": "Tennis Bracelet",
+    "category": "Bracelets",
+    "price": 148.0,
+    "units": 100
+   },
+   {
+    "title": "Gift Box Bundle",
+    "category": "Bundles",
+    "price": 160.0,
+    "units": 84
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   },
+   {
+    "name": "Postscript",
+    "category": "Email & SMS",
+    "evidence": "script:sdk.postscript.io"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   }
+  ],
+  "active_ads": 36
+ },
+ {
+  "id": "comp-maren-moss",
+  "slug": "maren-moss",
+  "name": "Maren & Moss",
+  "domain": "marenandmoss.example",
+  "category": "Everyday Jewelry & Watches",
+  "vertical": "jewelry",
+  "aov": 92,
+  "monthly_revenue": 1096098,
+  "monthly_visits": 459722,
+  "conversion_rate": 2.35,
+  "est_monthly_ad_spend": 365366,
+  "blended_mer": 3.0,
+  "returning_customer_rate": 34.4,
+  "revenue_trend_12m": [
+   688688,
+   750520,
+   732983,
+   799447,
+   826314,
+   881051,
+   910323,
+   894662,
+   1010971,
+   1087933,
+   1009006,
+   1077267
+  ],
+  "creative_ids": [
+   "cr-037",
+   "cr-038",
+   "cr-039",
+   "cr-040"
+  ],
+  "monthly_orders": 11914,
+  "products": [
+   {
+    "title": "18k Gold Vermeil Chain",
+    "category": "Necklaces",
+    "price": 96.0,
+    "units": 280
+   },
+   {
+    "title": "Dainty Cross Pendant",
+    "category": "Necklaces",
+    "price": 74.0,
+    "units": 230
+   },
+   {
+    "title": "Everyday Huggie Hoops",
+    "category": "Earrings",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Stackable Bracelet Set",
+    "category": "Bracelets",
+    "price": 112.0,
+    "units": 190
+   },
+   {
+    "title": "Signet Ring",
+    "category": "Rings",
+    "price": 68.0,
+    "units": 170
+   },
+   {
+    "title": "Monogram Disc Necklace",
+    "category": "Necklaces",
+    "price": 88.0,
+    "units": 150
+   },
+   {
+    "title": "Pearl Drop Studs",
+    "category": "Earrings",
+    "price": 64.0,
+    "units": 140
+   },
+   {
+    "title": "Tennis Bracelet",
+    "category": "Bracelets",
+    "price": 148.0,
+    "units": 100
+   },
+   {
+    "title": "Gift Box Bundle",
+    "category": "Bundles",
+    "price": 160.0,
+    "units": 84
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Postscript",
+    "category": "Email & SMS",
+    "evidence": "script:sdk.postscript.io"
+   },
+   {
+    "name": "Meta Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:fbevents.js"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   }
+  ],
+  "active_ads": 28
+ },
+ {
+  "id": "comp-halcyon",
+  "slug": "halcyon",
+  "name": "Halcyon Gold",
+  "domain": "halcyongold.example",
+  "category": "Gold Chains & Charms",
+  "vertical": "jewelry",
+  "aov": 136,
+  "monthly_revenue": 2003108,
+  "monthly_visits": 760913,
+  "conversion_rate": 3.33,
+  "est_monthly_ad_spend": 572316,
+  "blended_mer": 3.5,
+  "returning_customer_rate": 29.2,
+  "revenue_trend_12m": [
+   1219424,
+   1310122,
+   1403762,
+   1357290,
+   1482879,
+   1539452,
+   1595238,
+   1652815,
+   1688608,
+   1804887,
+   1932656,
+   1922086
+  ],
+  "creative_ids": [
+   "cr-041",
+   "cr-042",
+   "cr-043",
+   "cr-044"
+  ],
+  "monthly_orders": 14728,
+  "products": [
+   {
+    "title": "18k Gold Vermeil Chain",
+    "category": "Necklaces",
+    "price": 96.0,
+    "units": 280
+   },
+   {
+    "title": "Dainty Cross Pendant",
+    "category": "Necklaces",
+    "price": 74.0,
+    "units": 230
+   },
+   {
+    "title": "Everyday Huggie Hoops",
+    "category": "Earrings",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Stackable Bracelet Set",
+    "category": "Bracelets",
+    "price": 112.0,
+    "units": 190
+   },
+   {
+    "title": "Signet Ring",
+    "category": "Rings",
+    "price": 68.0,
+    "units": 170
+   },
+   {
+    "title": "Monogram Disc Necklace",
+    "category": "Necklaces",
+    "price": 88.0,
+    "units": 150
+   },
+   {
+    "title": "Pearl Drop Studs",
+    "category": "Earrings",
+    "price": 64.0,
+    "units": 140
+   },
+   {
+    "title": "Tennis Bracelet",
+    "category": "Bracelets",
+    "price": 148.0,
+    "units": 100
+   },
+   {
+    "title": "Gift Box Bundle",
+    "category": "Bundles",
+    "price": 160.0,
+    "units": 84
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Okendo",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn-static.okendo.io"
+   }
+  ],
+  "active_ads": 28
+ },
+ {
+  "id": "comp-coralie",
+  "slug": "coralie",
+  "name": "Coralie Fine",
+  "domain": "coraliefine.example",
+  "category": "Fine Jewelry",
+  "vertical": "jewelry",
+  "aov": 164,
+  "monthly_revenue": 2248855,
+  "monthly_visits": 616988,
+  "conversion_rate": 3.31,
+  "est_monthly_ad_spend": 803162,
+  "blended_mer": 2.8,
+  "returning_customer_rate": 31.8,
+  "revenue_trend_12m": [
+   1443131,
+   1447315,
+   1656975,
+   1565767,
+   1686902,
+   1702340,
+   1955570,
+   1888531,
+   1911905,
+   2200085,
+   2072449,
+   2095644
+  ],
+  "creative_ids": [
+   "cr-045",
+   "cr-046",
+   "cr-047",
+   "cr-048",
+   "cr-049"
+  ],
+  "monthly_orders": 13712,
+  "products": [
+   {
+    "title": "18k Gold Vermeil Chain",
+    "category": "Necklaces",
+    "price": 96.0,
+    "units": 280
+   },
+   {
+    "title": "Dainty Cross Pendant",
+    "category": "Necklaces",
+    "price": 74.0,
+    "units": 230
+   },
+   {
+    "title": "Everyday Huggie Hoops",
+    "category": "Earrings",
+    "price": 58.0,
+    "units": 260
+   },
+   {
+    "title": "Stackable Bracelet Set",
+    "category": "Bracelets",
+    "price": 112.0,
+    "units": 190
+   },
+   {
+    "title": "Signet Ring",
+    "category": "Rings",
+    "price": 68.0,
+    "units": 170
+   },
+   {
+    "title": "Monogram Disc Necklace",
+    "category": "Necklaces",
+    "price": 88.0,
+    "units": 150
+   },
+   {
+    "title": "Pearl Drop Studs",
+    "category": "Earrings",
+    "price": 64.0,
+    "units": 140
+   },
+   {
+    "title": "Tennis Bracelet",
+    "category": "Bracelets",
+    "price": 148.0,
+    "units": 100
+   },
+   {
+    "title": "Gift Box Bundle",
+    "category": "Bundles",
+    "price": 160.0,
+    "units": 84
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Postscript",
+    "category": "Email & SMS",
+    "evidence": "script:sdk.postscript.io"
+   },
+   {
+    "name": "Afterpay",
+    "category": "Payments & Loyalty",
+    "evidence": "script:js.afterpay.com"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "Attentive",
+    "category": "Email & SMS",
+    "evidence": "script:cdn.attn.tv"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   }
+  ],
+  "active_ads": 45
+ },
+ {
+  "id": "comp-hearth-haven",
+  "slug": "hearth-haven",
+  "name": "Hearth & Haven",
+  "domain": "hearthandhaven.example",
+  "category": "Home & Bedding",
+  "vertical": "home",
+  "aov": 148,
+  "monthly_revenue": 2030090,
+  "monthly_visits": 675837,
+  "conversion_rate": 2.01,
+  "est_monthly_ad_spend": 676696,
+  "blended_mer": 3.0,
+  "returning_customer_rate": 31.5,
+  "revenue_trend_12m": [
+   1264729,
+   1354354,
+   1330825,
+   1480344,
+   1629737,
+   1601010,
+   1787264,
+   1850071,
+   1849524,
+   1940498,
+   1900671,
+   2095077
+  ],
+  "creative_ids": [
+   "cr-050",
+   "cr-051",
+   "cr-052",
+   "cr-053"
+  ],
+  "monthly_orders": 13716,
+  "products": [
+   {
+    "title": "Bamboo Sheet Set",
+    "category": "Bedding",
+    "price": 168.0,
+    "units": 260
+   },
+   {
+    "title": "Weighted Comforter",
+    "category": "Bedding",
+    "price": 220.0,
+    "units": 190
+   },
+   {
+    "title": "Cloud Pillow 2-Pack",
+    "category": "Bedding",
+    "price": 98.0,
+    "units": 240
+   },
+   {
+    "title": "Modular Sofa Cover",
+    "category": "Living",
+    "price": 180.0,
+    "units": 110
+   },
+   {
+    "title": "Washable Area Rug",
+    "category": "Rugs",
+    "price": 148.0,
+    "units": 150
+   },
+   {
+    "title": "Ceramic Table Lamp",
+    "category": "Lighting",
+    "price": 96.0,
+    "units": 130
+   },
+   {
+    "title": "Linen Throw Blanket",
+    "category": "Textiles",
+    "price": 72.0,
+    "units": 160
+   },
+   {
+    "title": "Indoor Plant Kit",
+    "category": "Decor",
+    "price": 54.0,
+    "units": 120
+   },
+   {
+    "title": "Pet Bed Cushion",
+    "category": "Pets",
+    "price": 84.0,
+    "units": 100
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   },
+   {
+    "name": "Okendo",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn-static.okendo.io"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Afterpay",
+    "category": "Payments & Loyalty",
+    "evidence": "script:js.afterpay.com"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   }
+  ],
+  "active_ads": 20
+ },
+ {
+  "id": "comp-loomwell",
+  "slug": "loomwell",
+  "name": "Loomwell Home",
+  "domain": "loomwellhome.example",
+  "category": "Home Decor",
+  "vertical": "home",
+  "aov": 112,
+  "monthly_revenue": 1474529,
+  "monthly_visits": 498912,
+  "conversion_rate": 2.52,
+  "est_monthly_ad_spend": 433685,
+  "blended_mer": 3.4,
+  "returning_customer_rate": 28.4,
+  "revenue_trend_12m": [
+   928773,
+   900588,
+   1001741,
+   1071536,
+   1157045,
+   1101242,
+   1238472,
+   1358917,
+   1240388,
+   1446129,
+   1469954,
+   1479404
+  ],
+  "creative_ids": [
+   "cr-054",
+   "cr-055",
+   "cr-056",
+   "cr-057"
+  ],
+  "monthly_orders": 13165,
+  "products": [
+   {
+    "title": "Bamboo Sheet Set",
+    "category": "Bedding",
+    "price": 168.0,
+    "units": 260
+   },
+   {
+    "title": "Weighted Comforter",
+    "category": "Bedding",
+    "price": 220.0,
+    "units": 190
+   },
+   {
+    "title": "Cloud Pillow 2-Pack",
+    "category": "Bedding",
+    "price": 98.0,
+    "units": 240
+   },
+   {
+    "title": "Modular Sofa Cover",
+    "category": "Living",
+    "price": 180.0,
+    "units": 110
+   },
+   {
+    "title": "Washable Area Rug",
+    "category": "Rugs",
+    "price": 148.0,
+    "units": 150
+   },
+   {
+    "title": "Ceramic Table Lamp",
+    "category": "Lighting",
+    "price": 96.0,
+    "units": 130
+   },
+   {
+    "title": "Linen Throw Blanket",
+    "category": "Textiles",
+    "price": 72.0,
+    "units": 160
+   },
+   {
+    "title": "Indoor Plant Kit",
+    "category": "Decor",
+    "price": 54.0,
+    "units": 120
+   },
+   {
+    "title": "Pet Bed Cushion",
+    "category": "Pets",
+    "price": 84.0,
+    "units": 100
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Judge.me",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn.judge.me"
+   },
+   {
+    "name": "Server-side Tracking",
+    "category": "Attribution & Analytics",
+    "evidence": "script:sst.collector"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "Okendo",
+    "category": "Reviews & UGC",
+    "evidence": "script:cdn-static.okendo.io"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "TikTok Pixel",
+    "category": "Ad Pixels",
+    "evidence": "script:analytics.tiktok.com"
+   }
+  ],
+  "active_ads": 20
+ },
+ {
+  "id": "comp-pebble-pine",
+  "slug": "pebble-pine",
+  "name": "Pebble & Pine",
+  "domain": "pebbleandpine.example",
+  "category": "Accessories",
+  "vertical": "accessories",
+  "aov": 58,
+  "monthly_revenue": 985192,
+  "monthly_visits": 686509,
+  "conversion_rate": 2.05,
+  "est_monthly_ad_spend": 266268,
+  "blended_mer": 3.7,
+  "returning_customer_rate": 28.5,
+  "revenue_trend_12m": [
+   574114,
+   685474,
+   707484,
+   698101,
+   698208,
+   801401,
+   813667,
+   832156,
+   916075,
+   922946,
+   937167,
+   986094
+  ],
+  "creative_ids": [
+   "cr-058",
+   "cr-059",
+   "cr-060"
+  ],
+  "monthly_orders": 16986,
+  "products": [
+   {
+    "title": "Claw Clip Set",
+    "category": "Hair",
+    "price": 24.0,
+    "units": 320
+   },
+   {
+    "title": "Leather Mini Bag",
+    "category": "Bags",
+    "price": 88.0,
+    "units": 150
+   },
+   {
+    "title": "Trucker Cap",
+    "category": "Hats",
+    "price": 34.0,
+    "units": 140
+   },
+   {
+    "title": "Jewelry Travel Case",
+    "category": "Storage",
+    "price": 42.0,
+    "units": 180
+   },
+   {
+    "title": "Silk Scrunchie 3-Pack",
+    "category": "Hair",
+    "price": 22.0,
+    "units": 210
+   },
+   {
+    "title": "Canvas Tote",
+    "category": "Bags",
+    "price": 48.0,
+    "units": 110
+   },
+   {
+    "title": "Phone Crossbody",
+    "category": "Bags",
+    "price": 58.0,
+    "units": 120
+   },
+   {
+    "title": "Sunglasses",
+    "category": "Eyewear",
+    "price": 64.0,
+    "units": 100
+   }
+  ],
+  "tech": [
+   {
+    "name": "Shopify",
+    "category": "Ecommerce Platform",
+    "evidence": "header:x-shopid"
+   },
+   {
+    "name": "Klaviyo",
+    "category": "Email & SMS",
+    "evidence": "script:static.klaviyo.com"
+   },
+   {
+    "name": "Rebuy",
+    "category": "CRO & Upsell",
+    "evidence": "script:cdn.rebuyengine.com"
+   },
+   {
+    "name": "GA4",
+    "category": "Attribution & Analytics",
+    "evidence": "script:gtag/js?id=G-"
+   },
+   {
+    "name": "Replo",
+    "category": "Page Builders",
+    "evidence": "html:replocdn.com"
+   },
+   {
+    "name": "Afterpay",
+    "category": "Payments & Loyalty",
+    "evidence": "script:js.afterpay.com"
+   },
+   {
+    "name": "Gorgias",
+    "category": "Support & CX",
+    "evidence": "script:config.gorgias.chat"
+   },
+   {
+    "name": "Shop Pay",
+    "category": "Payments & Loyalty",
+    "evidence": "html:shop-pay-installments"
+   }
+  ],
+  "active_ads": 27
+ }
+]

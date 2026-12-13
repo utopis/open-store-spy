@@ -24,7 +24,7 @@ export const TIER_CONFIG: Record<string, { label: string; cls: string }> = {
   },
   winner: {
     label: 'Winner 30d+',
-    cls: 'border-indigo-500/40 bg-indigo-500/15 text-indigo-400',
+    cls: 'border-stone-500/40 bg-stone-500/15 text-stone-400',
   },
   testing: {
     label: 'Testing 8–29d',
@@ -90,12 +90,12 @@ export const AdCard: React.FC<AdCardProps> = ({
   return (
     <div className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 transition hover:border-accent/50">
       {/* Creative Preview */}
-      <div className="relative aspect-[10/7] w-full overflow-hidden bg-obsidian-950 border-b border-slate-200 dark:border-obsidian-800">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-obsidian-950 border-b border-slate-200 dark:border-obsidian-800">
         {ad.thumb_url ? (
           <img
             src={ad.thumb_url}
             alt={ad.headline || ad.competitor_name || 'Meta Ad creative'}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
             loading="lazy"
           />
         ) : (

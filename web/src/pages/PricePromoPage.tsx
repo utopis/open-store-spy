@@ -174,7 +174,7 @@ export const PricePromoPage: React.FC = () => {
                   type="monotone"
                   dataKey="avg_price"
                   name="Avg Selling Price ($)"
-                  stroke="#7c5cff"
+                  stroke="#111113"
                   strokeWidth={2}
                   dot={false}
                 />

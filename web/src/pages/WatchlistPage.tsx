@@ -197,7 +197,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
           value={kpis ? String(kpis.active_ads_count ?? 0) : '—'}
           sub={`${kpis?.winner_ads_count ?? 0} winners (30d+)`}
           Icon={Flame}
-          accent="text-indigo-400"
+          accent="text-stone-400"
         />
         <KpiCard
           label={`Changes (${days}d)`}
@@ -224,7 +224,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
           value={kpis ? String(kpis.tech_changes) : '—'}
           sub={`Avg catalog $${kpis?.avg_catalog_price?.toFixed(0) ?? '0'}`}
           Icon={Cpu}
-          accent="text-violet-400"
+          accent="text-stone-400"
         />
       </div>
 
@@ -247,8 +247,8 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
               <AreaChart data={overview?.velocity ?? []} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                 <defs>
                   <linearGradient id="velGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#7c5cff" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#7c5cff" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#111113" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#111113" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
@@ -271,7 +271,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
                   type="monotone"
                   dataKey="total"
                   name="Total Events"
-                  stroke="#7c5cff"
+                  stroke="#111113"
                   strokeWidth={2}
                   fill="url(#velGrad)"
                 />
@@ -439,7 +439,7 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({ onSelectStore, onM
                     <p className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       Live Ads
                     </p>
-                    <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums text-indigo-400">
+                    <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums text-stone-400">
                       {comp.active_ads_count ?? 0}
                       {(comp.ads_velocity_7d ?? 0) !== 0 && (
                         <span

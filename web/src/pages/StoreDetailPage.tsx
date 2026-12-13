@@ -415,7 +415,7 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
             <div className="grid grid-cols-2 gap-3">
               {[
                 { label: 'Active Ads', value: adSummary.active, tone: 'text-accent' },
-                { label: 'Winners (30d+)', value: adSummary.winners, tone: 'text-indigo-400' },
+                { label: 'Winners (30d+)', value: adSummary.winners, tone: 'text-stone-400' },
                 { label: 'Gold (60–89d)', value: adSummary.gold, tone: 'text-amber-400' },
                 { label: 'Evergreen (90d+)', value: adSummary.evergreen, tone: 'text-emerald-400' },
               ].map((stat) => (
@@ -443,8 +443,8 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
                   <AreaChart data={adVelocity} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
                     <defs>
                       <linearGradient id="adVelGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#6366f1" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#111113" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#111113" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
@@ -467,7 +467,7 @@ export const StoreDetailPage: React.FC<StoreDetailPageProps> = ({
                       type="monotone"
                       dataKey="active_ad_count"
                       name="Active Ads"
-                      stroke="#6366f1"
+                      stroke="#111113"
                       strokeWidth={2}
                       fill="url(#adVelGrad)"
                     />
